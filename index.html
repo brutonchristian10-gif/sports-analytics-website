@@ -4,320 +4,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EdgeSports | Sports Analytics</title>
+<title>EDGE SPORTS | Sports Analytics</title>
 <style>
 :root {
-  --bg: #080d18;
-  --panel: #111a2b;
-  --panel2: #162238;
-  --line: #24334b;
-  --text: #f2f6ff;
-  --muted: #8d9bb2;
-  --blue: #3987ff;
-  --green: #27d99a;
+  --bg:#08090c;
+  --panel:#111319;
+  --panel2:#171a21;
+  --gold:#d6ad55;
+  --gold2:#f1d58c;
+  --muted:#9297a3;
+  --white:#f5f3ed;
+  --line:rgba(214,173,85,.19);
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
 }
-header {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 6%;
-  border-bottom: 1px solid var(--line);
-  background: #0b1220;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+button{font:inherit;cursor:pointer}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,9,12,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
 }
-.logo { font-size: 23px; font-weight: 800; letter-spacing: -1px; }
-.logo span { color: var(--green); }
-nav { display: flex; gap: 25px; }
-nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 14px;
-  cursor: pointer;
+.header-inner{
+  max-width:1250px;margin:auto;padding:18px 25px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-nav a:hover, nav a.active { color: white; }
-.container { width: 88%; max-width: 1250px; margin: auto; }
-.hero { padding: 58px 0 35px; }
-.eyebrow {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:42px;height:42px;border:1px solid var(--gold);
+  display:grid;place-items:center;color:var(--gold);
+  font-weight:900;font-size:19px;transform:skew(-7deg);
 }
-h1 { font-size: clamp(35px, 5vw, 56px); margin: 13px 0; letter-spacing: -2px; }
-.hero p { color: var(--muted); max-width: 600px; line-height: 1.7; }
-.actions { display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap; }
-.btn {
-  padding: 12px 18px;
-  border-radius: 7px;
-  border: 1px solid var(--line);
-  color: white;
-  background: var(--panel2);
-  cursor: pointer;
-  font-weight: bold;
+.brand-name{font-size:20px;font-weight:900;letter-spacing:2px}
+.brand-name span{color:var(--gold)}
+.brand-sub{font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btn{
+  background:transparent;border:1px solid transparent;color:#b7bac2;
+  padding:12px 16px;border-radius:5px;font-size:12px;
+  font-weight:800;letter-spacing:1px;text-transform:uppercase;
 }
-.btn.primary { background: var(--blue); border-color: var(--blue); }
-.section { padding: 30px 0; }
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 18px;
+.nav-btn:hover,.nav-btn.active{
+  color:var(--gold2);border-color:var(--line);
+  background:rgba(214,173,85,.08);
 }
-h2 { font-size: 21px; margin: 0; }
-.muted { color: var(--muted); font-size: 13px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px;
+main{max-width:1250px;margin:auto;padding:35px 25px 80px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  min-height:350px;padding:55px 48px;border:1px solid var(--line);
+  border-radius:9px;position:relative;overflow:hidden;
+  background:
+  radial-gradient(ellipse at 85% 20%,rgba(214,173,85,.17),transparent 40%),
+  linear-gradient(115deg,#17191f,#090a0e 70%);
+  display:flex;flex-direction:column;justify-content:center;
 }
-.card-label {
-  color: var(--muted);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.hero:after{
+  content:"EDGE";position:absolute;right:-15px;bottom:-58px;
+  font-size:clamp(130px,23vw,270px);font-weight:900;
+  color:rgba(255,255,255,.025);letter-spacing:-15px;pointer-events:none;
 }
-.team-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:4px}
+.hero h1{
+  font-size:clamp(43px,7vw,82px);line-height:.98;
+  letter-spacing:-3px;margin:20px 0;max-width:750px;
 }
-.team-row:last-child { border: 0; }
-.team { font-weight: bold; }
-.score { font-size: 19px; font-weight: bold; }
-.status { color: var(--green); font-size: 11px; }
-.stat-number { font-size: 29px; font-weight: bold; margin: 12px 0 5px; }
-.green { color: var(--green); }
-.blue { color: #68a5ff; }
-.sports-tabs { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 18px; }
-.tab {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 10px 17px;
-  background: var(--panel);
-  color: var(--muted);
-  cursor: pointer;
+.hero h1 span{color:var(--gold)}
+.hero p{color:#a9adb7;line-height:1.8;max-width:570px;font-size:15px}
+.gold-line{width:65px;height:3px;background:var(--gold);margin-top:12px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin:42px 0 20px;
 }
-.tab.active { color: white; background: #19345b; border-color: var(--blue); }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 600px; }
-th, td { text-align: left; padding: 15px 12px; border-bottom: 1px solid var(--line); }
-th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
-td { font-size: 13px; }
-.tag {
-  color: var(--green);
-  background: #103b32;
-  padding: 5px 9px;
-  border-radius: 5px;
-  font-size: 11px;
-  font-weight: bold;
+.section-head h2{font-size:24px;margin:0;letter-spacing:-.5px}
+.section-head p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.gold-text{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.sport-card,.feature-card,.news-card,.score-card,.prediction-card{
+  background:linear-gradient(145deg,#171a21,#101217);
+  border:1px solid var(--line);border-radius:7px;padding:22px;
 }
-.notice {
-  border: 1px solid #34445e;
-  background: #101b2d;
-  color: #aab9d0;
-  border-radius: 8px;
-  padding: 13px 16px;
-  font-size: 12px;
-  line-height: 1.6;
-  margin-top: 20px;
+.sport-card{min-height:145px;display:flex;flex-direction:column;justify-content:space-between}
+.sport-card h3{font-size:20px;margin:0 0 8px}
+.sport-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.card-link{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.sport-card:hover,.news-card:hover{border-color:rgba(241,213,140,.6);transform:translateY(-2px)}
+.sport-card,.news-card{transition:.2s}
+.page-title{font-size:42px;letter-spacing:-1.5px;margin:8px 0}
+.page-description{color:var(--muted);line-height:1.7;margin:10px 0 28px;max-width:700px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}
+.tab-btn,.category-btn{
+  border:1px solid var(--line);background:#111319;color:#c3c5ca;
+  border-radius:5px;padding:12px 19px;font-size:12px;
+  font-weight:800;letter-spacing:1px;
 }
-footer {
-  border-top: 1px solid var(--line);
-  margin-top: 50px;
-  padding: 27px 6%;
-  color: var(--muted);
-  font-size: 12px;
+.tab-btn.active,.tab-btn:hover,.category-btn.active,.category-btn:hover{
+  color:#08090c;background:var(--gold);border-color:var(--gold);
 }
-.page { display: none; }
-.page.active { display: block; }
-@media(max-width: 800px) {
-  header { padding: 0 5%; height: auto; min-height: 70px; flex-wrap: wrap; gap: 12px; padding-top: 15px; padding-bottom: 15px; }
-  nav { gap: 14px; flex-wrap: wrap; }
-  nav a { font-size: 12px; }
-  .container { width: 90%; }
-  .grid { grid-template-columns: 1fr; }
+.subheading{font-size:14px;color:var(--gold);letter-spacing:2px;margin:30px 0 15px}
+.score-group{margin-top:30px}
+.group-title{
+  display:flex;align-items:center;gap:10px;margin-bottom:13px;
+  font-size:13px;letter-spacing:1.5px;font-weight:900;
+}
+.dot{height:8px;width:8px;border-radius:50%;background:#38c982}
+.dot.gray{background:#737985}
+.dot.gold{background:var(--gold)}
+.score-card{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:10px}
+.teams{display:flex;flex-direction:column;gap:9px;font-weight:800;font-size:14px}
+.team-score{display:flex;gap:20px;align-items:center}
+.score-numbers{display:flex;flex-direction:column;gap:9px;font-weight:900;text-align:right}
+.game-status{text-align:right;color:var(--muted);font-size:11px;min-width:75px}
+.placeholder{
+  border:1px dashed rgba(214,173,85,.3);background:rgba(214,173,85,.035);
+  border-radius:7px;padding:28px;text-align:center;color:var(--muted);
+  line-height:1.8;font-size:13px;
+}
+.placeholder strong{display:block;color:var(--gold2);margin-bottom:5px}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:25px}
+.category-btn{
+  padding:30px 15px;text-align:left;min-height:115px;
+  font-size:15px;letter-spacing:.5px;
+}
+.category-btn span{display:block;font-size:10px;color:var(--muted);margin-top:10px;font-weight:400}
+.category-btn.active span,.category-btn:hover span{color:#29210f}
+.news-card{margin-bottom:13px}
+.news-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{
+  color:var(--gold);border:1px solid var(--line);padding:5px 8px;
+  font-size:9px;font-weight:900;letter-spacing:1.3px;border-radius:3px;
+}
+.news-time{color:var(--muted);font-size:10px}
+.news-card h3{font-size:18px;line-height:1.4;margin:15px 0 8px}
+.news-card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.news-note{color:var(--muted);font-size:11px;margin-top:20px}
+footer{
+  border-top:1px solid var(--line);padding:27px 25px;
+  text-align:center;color:#777d88;font-size:10px;letter-spacing:1px;
+}
+footer span{color:var(--gold)}
+.back-btn{
+  border:0;background:transparent;color:var(--gold);padding:0;
+  font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:18px;
+}
+@media(max-width:750px){
+  .header-inner{align-items:flex-start;flex-direction:column}
+  nav{width:100%}
+  .nav-btn{padding:10px 9px;font-size:10px}
+  main{padding:22px 15px 55px}
+  .hero{padding:35px 23px;min-height:300px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-grid{grid-template-columns:1fr}
+  .page-title{font-size:34px}
+}
+@media(max-width:430px){
+  .grid{grid-template-columns:1fr}
+  .brand-name{font-size:18px}
+  .score-card{padding:16px 12px}
 }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">EDGE<span>SPORTS</span></div>
-  <nav>
-    <a class="active" onclick="showPage('home',this)">Home</a>
-    <a onclick="showPage('scores',this)">Scores</a>
-    <a onclick="showPage('analytics',this)">Analytics</a>
-    <a onclick="showPage('predictions',this)">Predictions</a>
-  </nav>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div>
+        <div class="brand-name">EDGE <span>SPORTS</span></div>
+        <div class="brand-sub">SPORTS ANALYTICS</div>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="scores">Scores</button>
+      <button class="nav-btn" data-page="predictions">Sports Predictions</button>
+      <button class="nav-btn" data-page="news">Breaking News</button>
+    </nav>
+  </div>
 </header>
 
-<main class="container">
-
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="eyebrow">Sports intelligence platform</div>
-    <h1>See the game.<br><span class="green">Understand the numbers.</span></h1>
-    <p>A home for sports statistics, advanced analytics, and data-driven predictions across the NFL, NBA, and college basketball.</p>
-    <div class="actions">
-      <button class="btn primary" onclick="showPage('analytics')">Explore Analytics</button>
-      <button class="btn" onclick="showPage('predictions')">View Predictions</button>
+<main>
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="eyebrow">THE NEXT LEVEL OF SPORTS ANALYTICS</div>
+      <h1>SEE THE GAME.<br><span>KNOW THE EDGE.</span></h1>
+      <p>Scores, sports predictions, and the biggest stories across the sports world — all in one place.</p>
+      <div class="gold-line"></div>
     </div>
-  </div>
 
-  <div class="section">
-    <div class="section-heading">
-      <h2>Explore Sports</h2>
-      <span class="muted">Your sports dashboard</span>
+    <div class="section-head">
+      <div><h2>THE <span class="gold-text">EDGE</span> EXPERIENCE</h2>
+      <p>Your destination for sports information and analytics.</p></div>
     </div>
     <div class="grid">
-      <div class="card">
-        <div class="card-label">Professional football</div>
-        <div class="stat-number">NFL</div>
-        <p class="muted">Team performance, player statistics, and passing and rushing projections.</p>
-        <button class="btn" onclick="selectSport('NFL')">Explore NFL</button>
+      <div class="sport-card">
+        <div><h3>Live & Final Scores</h3><p>Follow games across five major sports and leagues.</p></div>
+        <button class="back-btn" onclick="showPage('scores')">EXPLORE SCORES →</button>
       </div>
-      <div class="card">
-        <div class="card-label">Professional basketball</div>
-        <div class="stat-number">NBA</div>
-        <p class="muted">Player performance, rebounds, assists, and team analytics.</p>
-        <button class="btn" onclick="selectSport('NBA')">Explore NBA</button>
+      <div class="sport-card">
+        <div><h3>Sports Predictions</h3><p>Explore player props, moneylines, and over/under analysis.</p></div>
+        <button class="back-btn" onclick="showPage('predictions')">EXPLORE PREDICTIONS →</button>
       </div>
-      <div class="card">
-        <div class="card-label">College basketball</div>
-        <div class="stat-number">NCAA</div>
-        <p class="muted">Team ratings, matchup projections, and predicted winners.</p>
-        <button class="btn" onclick="selectSport('NCAA')">Explore NCAA</button>
+      <div class="sport-card">
+        <div><h3>Breaking News</h3><p>Big moments, milestones, records, upsets, and major sports stories.</p></div>
+        <button class="back-btn" onclick="showPage('news')">VIEW THE NEWS →</button>
       </div>
     </div>
-  </div>
 
-  <div class="section">
-    <div class="section-heading">
-      <h2>Platform Features</h2>
+    <div class="section-head">
+      <div><h2>SPORTS <span class="gold-text">COVERAGE</span></h2>
+      <p>Five sports. One destination.</p></div>
     </div>
     <div class="grid">
-      <div class="card"><div class="stat-number blue">01</div><h3>Live Scores</h3><p class="muted">Game schedules, scores, and status.</p></div>
-      <div class="card"><div class="stat-number blue">02</div><h3>Advanced Stats</h3><p class="muted">Player and team performance analysis.</p></div>
-      <div class="card"><div class="stat-number blue">03</div><h3>Model Predictions</h3><p class="muted">Custom projections, probabilities, and confidence ratings.</p></div>
+      <div class="sport-card"><div><h3>NBA</h3><p>Professional basketball</p></div><span class="card-link">BASKETBALL</span></div>
+      <div class="sport-card"><div><h3>NFL</h3><p>Professional football</p></div><span class="card-link">FOOTBALL</span></div>
+      <div class="sport-card"><div><h3>NCAAF</h3><p>College football</p></div><span class="card-link">COLLEGE FOOTBALL</span></div>
+      <div class="sport-card"><div><h3>NCAAB (M)</h3><p>Men's college basketball</p></div><span class="card-link">COLLEGE BASKETBALL</span></div>
+      <div class="sport-card"><div><h3>MLB</h3><p>Major League Baseball</p></div><span class="card-link">BASEBALL</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="scores" class="page">
-  <div class="hero">
-    <div class="eyebrow">Game center</div>
-    <h1>Scores & Schedules</h1>
-    <p>Choose a league to explore its scoreboard.</p>
-  </div>
-  <div class="sports-tabs">
-    <button class="tab active" onclick="scoreTab('NFL',this)">NFL</button>
-    <button class="tab" onclick="scoreTab('NBA',this)">NBA</button>
-    <button class="tab" onclick="scoreTab('NCAA',this)">NCAA Basketball</button>
-  </div>
-  <div class="card">
-    <h2 id="score-title">NFL Scoreboard</h2>
-    <p class="muted">Your live scoreboard will appear here once a data source is connected.</p>
-    <div class="notice">No live scores are connected yet. We will add a real data source later rather than display made-up scores.</div>
-  </div>
-</section>
+  <section id="scores" class="page">
+    <div class="eyebrow">THE SCOREBOARD</div>
+    <h1 class="page-title">SPORTS <span class="gold-text">SCORES</span></h1>
+    <p class="page-description">Choose a league to view its scoreboard. Games will be organized by live action, upcoming matchups, and completed games.</p>
+    <div id="score-leagues" class="tabs"></div>
+    <div id="score-content"></div>
+  </section>
 
-<section id="analytics" class="page">
-  <div class="hero">
-    <div class="eyebrow">Performance intelligence</div>
-    <h1>Sports Analytics</h1>
-    <p>Explore player and team performance across your favorite leagues.</p>
-  </div>
-  <div class="sports-tabs">
-    <button class="tab active" onclick="analyticsTab('NFL',this)">NFL</button>
-    <button class="tab" onclick="analyticsTab('NBA',this)">NBA</button>
-    <button class="tab" onclick="analyticsTab('NCAA',this)">NCAA Basketball</button>
-  </div>
-  <div class="card">
-    <h2 id="analytics-title">NFL Analytics</h2>
-    <p class="muted" id="analytics-description">Passing, rushing, receiving, and team performance statistics.</p>
-    <div class="notice">Player and team statistics will be added when we connect a reliable data source.</div>
-  </div>
-</section>
+  <section id="predictions" class="page">
+    <div class="eyebrow">DATA. ANALYSIS. INSIGHT.</div>
+    <h1 class="page-title">SPORTS <span class="gold-text">PREDICTIONS</span></h1>
+    <p class="page-description">Choose a sport, then explore the prediction category you want to analyze.</p>
+    <div id="prediction-leagues" class="tabs"></div>
+    <div id="prediction-content"></div>
+  </section>
 
-<section id="predictions" class="page">
-  <div class="hero">
-    <div class="eyebrow">Model center</div>
-    <h1>Predictions & Projections</h1>
-    <p>A central place for model-generated predictions, projected performances, and confidence ratings.</p>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <div class="card-label">NFL Model</div>
-      <h2>Player Projections</h2>
-      <p class="muted">Quarterback passing yards, running back rushing yards, and receiver receiving yards.</p>
+  <section id="news" class="page">
+    <div class="eyebrow">THE BIGGEST MOMENTS IN SPORTS</div>
+    <h1 class="page-title">BREAKING <span class="gold-text">NEWS</span></h1>
+    <p class="page-description">One feed covering the biggest stories across the NBA, NFL, college football, men's college basketball, and MLB.</p>
+    <div class="placeholder">
+      <strong>THE EDGE SPORTS NEWS FEED</strong>
+      Major milestones, record-breaking performances, historic achievements, shocking upsets, and important sports news will appear here.
+      <br>Live news updates have not been connected yet.
     </div>
-    <div class="card">
-      <div class="card-label">NBA Model</div>
-      <h2>Player Projections</h2>
-      <p class="muted">Rebounds, assists, and other player performance projections.</p>
-    </div>
-    <div class="card">
-      <div class="card-label">NCAA Model</div>
-      <h2>Game Predictions</h2>
-      <p class="muted">Predicted winners, projected margins, and win probabilities.</p>
-    </div>
-  </div>
-  <div class="notice">Your custom Google Sheets models are not connected yet. We will work on bringing their actual outputs into this website later. No sample predictions are being presented as real picks.</div>
-</section>
-
+    <p class="news-note">Stories will be selected for significance — not just routine game updates.</p>
+  </section>
 </main>
 
 <footer>
-  EDGE SPORTS &nbsp; | &nbsp; Sports statistics and analytics platform
-  <br><br>All data sections are awaiting real data connections. This website does not provide live scores or verified predictions yet.
+  <span>EDGE SPORTS</span> &nbsp; | &nbsp; SPORTS ANALYTICS &nbsp; | &nbsp; BUILT FOR THE GAME
 </footer>
 
 <script>
-function showPage(page, link) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(page).classList.add('active');
-  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-  if (link) link.classList.add('active');
-  window.scrollTo(0,0);
+const leagues = ["NBA","NFL","NCAAF","NCAAB (M)","MLB"];
+let selectedScoreLeague = "NBA";
+let selectedPredictionLeague = "NBA";
+let selectedCategory = "";
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function selectSport(sport) {
-  showPage('analytics');
-  document.getElementById('analytics-title').textContent = sport + ' Analytics';
-  document.getElementById('analytics-description').textContent =
-    sport === 'NFL' ? 'Passing, rushing, receiving, and team performance statistics.' :
-    sport === 'NBA' ? 'Player performance, rebounds, assists, and team statistics.' :
-    'Team ratings, matchup statistics, and college basketball performance.';
+
+document.querySelectorAll(".nav-btn").forEach(button=>{
+  button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+function renderLeagueTabs(containerId,selected,callback){
+  const container=document.getElementById(containerId);
+  container.innerHTML="";
+  leagues.forEach(league=>{
+    const button=document.createElement("button");
+    button.className="tab-btn"+(league===selected?" active":"");
+    button.textContent=league;
+    button.onclick=()=>callback(league);
+    container.appendChild(button);
+  });
 }
-function scoreTab(sport, button) {
-  document.querySelectorAll('#scores .tab').forEach(t => t.classList.remove('active'));
-  button.classList.add('active');
-  document.getElementById('score-title').textContent = sport + ' Scoreboard';
+
+function renderScores(){
+  renderLeagueTabs("score-leagues",selectedScoreLeague,league=>{
+    selectedScoreLeague=league;
+    renderScores();
+  });
+  document.getElementById("score-content").innerHTML=`
+    <div class="placeholder">
+      <strong>${selectedScoreLeague} SCOREBOARD</strong>
+      Live, upcoming, and completed games will appear here once a live sports data source is connected.
+      <br>No scores are being displayed as live or real until that connection is made.
+    </div>`;
 }
-function analyticsTab(sport, button) {
-  document.querySelectorAll('#analytics .tab').forEach(t => t.classList.remove('active'));
-  button.classList.add('active');
-  document.getElementById('analytics-title').textContent = sport + ' Analytics';
-  document.getElementById('analytics-description').textContent =
-    sport === 'NFL' ? 'Passing, rushing, receiving, and team performance statistics.' :
-    sport === 'NBA' ? 'Player performance, rebounds, assists, and team statistics.' :
-    'Team ratings, matchup statistics, and college basketball performance.';
+
+function renderPredictions(){
+  renderLeagueTabs("prediction-leagues",selectedPredictionLeague,league=>{
+    selectedPredictionLeague=league;
+    selectedCategory="";
+    renderPredictions();
+  });
+
+  const content=document.getElementById("prediction-content");
+  if(!selectedCategory){
+    content.innerHTML=`
+      <div class="subheading">${selectedPredictionLeague} &nbsp; / &nbsp; SELECT A CATEGORY</div>
+      <div class="category-grid">
+        <button class="category-btn" onclick="chooseCategory('Player Props')">PLAYER PROPS<span>Individual player statistics and projections</span></button>
+        <button class="category-btn" onclick="chooseCategory('Moneylines')">MONEYLINES<span>Team matchup and winner projections</span></button>
+        <button class="category-btn" onclick="chooseCategory('Over/Unders')">OVER / UNDERS<span>Projected totals and statistical analysis</span></button>
+      </div>`;
+  }else{
+    content.innerHTML=`
+      <button class="back-btn" onclick="backToCategories()">← BACK TO CATEGORIES</button>
+      <div class="subheading">${selectedPredictionLeague} &nbsp; / &nbsp; ${selectedCategory.toUpperCase()}</div>
+      <div class="placeholder">
+        <strong>${selectedPredictionLeague} ${selectedCategory.toUpperCase()}</strong>
+        Your ${selectedPredictionLeague} ${selectedCategory} analysis and model projections will appear here.
+        <br>The prediction model has not been connected yet.
+      </div>`;
+  }
 }
+
+function chooseCategory(category){
+  selectedCategory=category;
+  renderPredictions();
+}
+function backToCategories(){
+  selectedCategory="";
+  renderPredictions();
+}
+
+renderScores();
+renderPredictions();
 </script>
 </body>
 </html>
