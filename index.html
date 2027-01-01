@@ -622,6 +622,9 @@ const playerLeagues = {
 let playerSearchToken=0;
 let selectedPlayer=null;
 let selectedPlayerSport="ALL";
+// Cache current team rosters so search results are accepted only when the athlete
+// is actually listed on a current team roster in the selected league.
+const currentRosterCache=new Map();
 
 function playerText(value){
   if(value===null||value===undefined||value==="")return "";
@@ -675,9 +678,50 @@ function normalizePlayer(p,fallbackKey){
   const id=String(p.id||p.athleteId||"");
   const name=p.displayName||p.fullName||p.name||"";
   if(!id||!name)return null;
-  const team=playerText(p.team)||playerText(p.team?.displayName)||"";
+  const teamObject=p.team&&typeof p.team==="object"?p.team:{};
+  const team=playerText(teamObject.displayName||teamObject.name||p.team)||"";
+  const teamId=String(teamObject.id||p.teamId||p.team?.$ref?.match(/teams\/(\d+)/)?.[1]||"");
   const position=playerText(p.position)||"";
-  return {id,name,league,team,position,headshot:playerHeadshot(p),raw:p};
+  return {id,name,league,team,teamId,position,headshot:playerHeadshot(p),raw:p};
+}
+function collectRosterAthleteIds(data){
+  const ids=new Set();
+  function walk(value,depth=0){
+    if(!value||typeof value!=="object"||depth>9)return;
+    if(Array.isArray(value)){value.forEach(v=>walk(v,depth+1));return;}
+    if(value.id!==undefined && (value.displayName||value.fullName||value.firstName||value.lastName||value.position))ids.add(String(value.id));
+    if(value.athlete&&value.athlete.id!==undefined)ids.add(String(value.athlete.id));
+    Object.values(value).forEach(v=>walk(v,depth+1));
+  }
+  walk(data);
+  return ids;
+}
+async function getCurrentTeamRoster(leagueKey,teamId){
+  const cacheKey=leagueKey+":"+teamId;
+  if(!currentRosterCache.has(cacheKey)){
+    const league=playerLeagues[leagueKey];
+    const url=`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.league}/teams/${encodeURIComponent(teamId)}/roster`;
+    const request=fetch(url).then(async response=>{
+      if(!response.ok)throw new Error("Roster unavailable");
+      return collectRosterAthleteIds(await response.json());
+    }).catch(()=>null);
+    currentRosterCache.set(cacheKey,request);
+  }
+  return currentRosterCache.get(cacheKey);
+}
+async function keepOnlyCurrentRosterPlayers(players){
+  const byTeam=new Map();
+  players.filter(p=>p.teamId).forEach(p=>{
+    const key=p.league+":"+p.teamId;
+    if(!byTeam.has(key))byTeam.set(key,[]);
+    byTeam.get(key).push(p);
+  });
+  const checks=await Promise.all([...byTeam.entries()].map(async([key,group])=>{
+    const split=key.split(":");
+    const ids=await getCurrentTeamRoster(split[0],split[1]);
+    return ids?group.filter(p=>ids.has(p.id)):[];
+  }));
+  return checks.flat();
 }
 async function searchPlayers(query){
   const token=++playerSearchToken;
@@ -685,7 +729,7 @@ async function searchPlayers(query){
   const resultsBox=document.getElementById("playerSearchResults");
   const profile=document.getElementById("playerProfile");
   status.style.display="block";
-  status.textContent="Searching ESPN for players...";
+  status.textContent="Searching current team rosters...";
   resultsBox.innerHTML="";
   profile.innerHTML="";
   const leaguesToSearch=selectedPlayerSport==="ALL"
@@ -709,9 +753,16 @@ async function searchPlayers(query){
   if(token!==playerSearchToken)return;
   const unique=new Map();
   batches.flat().forEach(p=>{const k=p.league+"-"+p.id;if(!unique.has(k))unique.set(k,p);});
-  const players=[...unique.values()];
-  if(!players.length){
+  const searchMatches=[...unique.values()];
+  if(!searchMatches.length){
     status.textContent="No matching players were found. Check the spelling or try a different name. ESPN search may also be temporarily unavailable.";
+    return;
+  }
+  status.textContent="Checking current team rosters...";
+  const players=await keepOnlyCurrentRosterPlayers(searchMatches);
+  if(token!==playerSearchToken)return;
+  if(!players.length){
+    status.textContent="No matching players were found on a current team roster in this league. Retired players, free agents, and old records are excluded.";
     return;
   }
   status.textContent=`Found ${players.length} matching player${players.length===1?"":"s"}. Select a player to open their profile.`;
