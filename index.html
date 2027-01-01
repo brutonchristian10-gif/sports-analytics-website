@@ -894,14 +894,19 @@ function renderReboundsTable(){
   const host=document.getElementById("predictionContent");
   if(!host||selectedPredictionLeague!=="NBA"||selectedCategory!=="Player Props")return;
   const updated=reboundsLastUpdated?new Date(reboundsLastUpdated).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"Not refreshed yet";
-  const status=reboundsLoading?"Updating picks from your Google Sheet…":reboundsRows.length?`${reboundsRows.length} picks · Last updated ${updated}`:"No picks loaded yet";
+  const topRows=reboundsRows
+    .map((row,index)=>({row,index,edge:Number(String(row[9]).replace(/,/g,""))}))
+    .filter(item=>Number.isFinite(item.edge))
+    .sort((a,b)=>Math.abs(b.edge)-Math.abs(a.edge)||a.index-b.index)
+    .slice(0,5);
+  const status=reboundsLoading?"Updating picks from your Google Sheet…":reboundsRows.length?`Top ${topRows.length} rebound props by edge · Last updated ${updated}`:"No picks loaded yet";
   let body="";
   if(reboundsLoading&&!reboundsRows.length)body='<div class="rebounds-empty">Loading your NBA rebound picks…</div>';
   else if(!reboundsRows.length)body=reboundsError?`<div class="message-card"><strong>Could not load the Google Sheet.</strong><br><br>${escapeHTML(reboundsError)}<br><br>Check that the PICKS tab is still published as CSV, then try Refresh.</div>`:'<div class="rebounds-empty">Your NBA rebound picks will appear here when the published Google Sheet is available. Use Refresh to try again.</div>';
   else{
-    const headers=["Player","Sportsbook Line","Opponent","Projected Rebounds","Pick","Over Probability","Under Probability","Confidence","Grade","Edge"];
-    body=`<div class="rebounds-table-wrap"><table class="rebounds-table"><thead><tr>${headers.map(h=>`<th>${escapeHTML(h)}</th>`).join("")}</tr></thead><tbody>${reboundsRows.map(r=>`<tr>
-      <td>${escapeHTML(r[0])}</td><td>${escapeHTML(r[1])}</td><td>${escapeHTML(r[2])}</td><td>${escapeHTML(r[3])}</td>
+    const headers=["Rank","Player","Sportsbook Line","Opponent","Projected Rebounds","Pick","Over Probability","Under Probability","Confidence","Grade","Edge"];
+    body=`<div class="rebounds-table-wrap"><table class="rebounds-table"><thead><tr>${headers.map(h=>`<th>${escapeHTML(h)}</th>`).join("")}</tr></thead><tbody>${topRows.map(({row:r},index)=>`<tr>
+      <td>${index+1}</td><td>${escapeHTML(r[0])}</td><td>${escapeHTML(r[1])}</td><td>${escapeHTML(r[2])}</td><td>${escapeHTML(r[3])}</td>
       <td><span class="rebounds-pick ${String(r[4]).toUpperCase()==="OVER"?"over":String(r[4]).toUpperCase()==="UNDER"?"under":""}">${escapeHTML(r[4])}</span></td>
       <td>${escapeHTML(r[5])}%</td><td>${escapeHTML(r[6])}%</td><td>${escapeHTML(r[7])}%</td>
       <td><span class="rebounds-grade">${escapeHTML(r[8])}</span></td><td>${escapeHTML(r[9])}</td>
@@ -909,7 +914,7 @@ function renderReboundsTable(){
   }
   host.innerHTML=`<div class="eyebrow">NBA · PLAYER REBOUNDS</div><h2>NBA Rebound Props</h2>
     <div class="rebounds-toolbar"><div class="rebounds-status" id="reboundsStatus">${escapeHTML(status)}</div><button class="rebounds-refresh" type="button" data-refresh-rebounds ${reboundsLoading?"disabled":""}>↻ REFRESH PICKS</button></div>
-    ${body}<div class="rebounds-footnote">Live connection to your published Google Sheets PICKS tab. The table displays the model's values as provided; EDGE SPORTS does not alter or generate picks. Changes in the sheet appear after refreshing.</div>`;
+    ${body}<div class="rebounds-footnote">Showing only the five props with the largest absolute edge values, ranked from highest to lowest. The plus or minus sign is preserved to show the direction of the edge. Live connection to your published Google Sheets PICKS tab; refresh to pull the latest model values.</div>`;
 }
 
 async function loadNBARebounds(force=false){
