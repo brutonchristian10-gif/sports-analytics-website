@@ -709,7 +709,30 @@ async function getCurrentTeamRoster(leagueKey,teamId){
   }
   return currentRosterCache.get(cacheKey);
 }
+async function resolvePlayerTeamId(player){
+  if(player.teamId)return player.teamId;
+  const league=playerLeagues[player.league];
+  if(!league)return "";
+  try{
+    // ESPN search results often omit the team ID. The athlete record exposes
+    // the current team as a Core API $ref, which contains the team ID.
+    const url=`https://sports.core.api.espn.com/v2/sports/${league.sport}/leagues/${league.league}/athletes/${encodeURIComponent(player.id)}`;
+    const response=await fetch(url);
+    if(!response.ok)return "";
+    const athlete=await response.json();
+    const teamRef=athlete.team?.$ref||athlete.team?.href||"";
+    const match=String(teamRef).match(/teams\/(\d+)/);
+    if(match){
+      player.teamId=match[1];
+      player.team=player.team||athlete.team?.displayName||"";
+      return player.teamId;
+    }
+  }catch(error){}
+  return "";
+}
 async function keepOnlyCurrentRosterPlayers(players){
+  // Resolve missing team IDs from ESPN's athlete record before checking rosters.
+  await Promise.all(players.map(resolvePlayerTeamId));
   const byTeam=new Map();
   players.filter(p=>p.teamId).forEach(p=>{
     const key=p.league+":"+p.teamId;
