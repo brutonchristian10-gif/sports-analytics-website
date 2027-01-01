@@ -108,6 +108,9 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
 @media(max-width:600px){.header-inner{flex-direction:column;align-items:flex-start}nav{width:100%}.nav-btn{padding:9px 10px;font-size:12px}main{padding:25px 15px 50px}.hero{min-height:340px;padding:35px 22px}.sport-grid{grid-template-columns:repeat(2,1fr)}.score-grid{grid-template-columns:1fr}.page-title{font-size:31px}.detail-matchup{gap:7px}.detail-team img{width:45px;height:45px}.detail-team-name{font-size:12px}.detail-team-score{font-size:27px}}
 
 /* PLAYER FINDER */
+.player-sport-filters{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 14px}
+.player-sport-btn{color:#b5bdca;background:var(--panel);border:1px solid #273142;border-radius:7px;padding:10px 15px;cursor:pointer;font-size:12px;font-weight:800;transition:.2s}
+.player-sport-btn:hover,.player-sport-btn.active{color:var(--goldlight);background:rgba(214,173,85,.1);border-color:var(--gold)}
 .player-finder-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:25px 0 12px}
 .player-finder-search input{width:100%;min-width:0;background:#0d1420;border:1px solid #344154;border-radius:8px;padding:16px 17px;color:var(--text);font-size:15px;outline:none}
 .player-finder-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,173,85,.1)}
@@ -245,6 +248,14 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
   <div class="eyebrow">Know every player</div>
   <h1 class="page-title">PLAYER FINDER</h1>
   <p class="page-description">Search players across the NBA, NFL, NCAAF, NCAAB (M), and MLB. Open a profile for season stats and available career information.</p>
+  <div class="player-sport-filters" id="playerSportFilters" aria-label="Filter players by sport">
+    <button class="player-sport-btn active" type="button" data-sport="ALL" aria-pressed="true">ALL SPORTS</button>
+    <button class="player-sport-btn" type="button" data-sport="NBA" aria-pressed="false">NBA</button>
+    <button class="player-sport-btn" type="button" data-sport="NFL" aria-pressed="false">NFL</button>
+    <button class="player-sport-btn" type="button" data-sport="NCAAF" aria-pressed="false">NCAAF</button>
+    <button class="player-sport-btn" type="button" data-sport="NCAAB" aria-pressed="false">NCAAB (M)</button>
+    <button class="player-sport-btn" type="button" data-sport="MLB" aria-pressed="false">MLB</button>
+  </div>
   <form class="player-finder-search" id="playerSearchForm">
     <input id="playerSearchInput" type="search" placeholder="Search any player by name..." autocomplete="off" aria-label="Search players">
     <button type="submit">SEARCH PLAYERS</button>
@@ -610,6 +621,7 @@ const playerLeagues = {
 };
 let playerSearchToken=0;
 let selectedPlayer=null;
+let selectedPlayerSport="ALL";
 
 function playerText(value){
   if(value===null||value===undefined||value==="")return "";
@@ -676,7 +688,10 @@ async function searchPlayers(query){
   status.textContent="Searching ESPN for players...";
   resultsBox.innerHTML="";
   profile.innerHTML="";
-  const requests=Object.entries(playerLeagues).map(async([key,league])=>{
+  const leaguesToSearch=selectedPlayerSport==="ALL"
+    ?Object.entries(playerLeagues)
+    :Object.entries(playerLeagues).filter(([key])=>key===selectedPlayerSport);
+  const requests=leaguesToSearch.map(async([key,league])=>{
     const url=new URL("https://site.web.api.espn.com/apis/search/v2");
     url.searchParams.set("query",query);
     url.searchParams.set("type","player");
@@ -823,6 +838,25 @@ async function loadPlayerSeason(player,season){
     target.innerHTML='<div class="player-empty">ESPN does not currently provide statistics for that season.</div>';
   }
 }
+document.getElementById("playerSportFilters").addEventListener("click",event=>{
+  const button=event.target.closest("[data-sport]");
+  if(!button)return;
+  selectedPlayerSport=button.dataset.sport;
+  document.querySelectorAll("#playerSportFilters .player-sport-btn").forEach(btn=>{
+    const active=btn===button;
+    btn.classList.toggle("active",active);
+    btn.setAttribute("aria-pressed",active?"true":"false");
+  });
+  const query=document.getElementById("playerSearchInput").value.trim();
+  if(query.length>=2)searchPlayers(query);
+  else{
+    const labels={ALL:"all five sports",NBA:"NBA",NFL:"NFL",NCAAF:"NCAAF",NCAAB:"NCAAB (M)",MLB:"MLB"};
+    document.getElementById("playerSearchStatus").style.display="block";
+    document.getElementById("playerSearchStatus").textContent=`Selected ${labels[selectedPlayerSport]}. Enter a player's name to search.`;
+    document.getElementById("playerSearchResults").innerHTML="";
+    document.getElementById("playerProfile").innerHTML="";
+  }
+});
 document.getElementById("playerSearchForm").addEventListener("submit",event=>{
   event.preventDefault();
   const query=document.getElementById("playerSearchInput").value.trim();
