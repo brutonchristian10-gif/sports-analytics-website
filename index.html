@@ -107,40 +107,29 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
 @media(max-width:850px){.sport-grid{grid-template-columns:repeat(3,1fr)}.hero{padding:45px 30px}}
 @media(max-width:600px){.header-inner{flex-direction:column;align-items:flex-start}nav{width:100%}.nav-btn{padding:9px 10px;font-size:12px}main{padding:25px 15px 50px}.hero{min-height:340px;padding:35px 22px}.sport-grid{grid-template-columns:repeat(2,1fr)}.score-grid{grid-template-columns:1fr}.page-title{font-size:31px}.detail-matchup{gap:7px}.detail-team img{width:45px;height:45px}.detail-team-name{font-size:12px}.detail-team-score{font-size:27px}}
 
-/* PLAYER FINDER */
-.player-sport-filters{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 14px}
-.player-sport-btn{color:#b5bdca;background:var(--panel);border:1px solid #273142;border-radius:7px;padding:10px 15px;cursor:pointer;font-size:12px;font-weight:800;transition:.2s}
-.player-sport-btn:hover,.player-sport-btn.active{color:var(--goldlight);background:rgba(214,173,85,.1);border-color:var(--gold)}
-.player-finder-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:25px 0 12px}
-.player-finder-search input{width:100%;min-width:0;background:#0d1420;border:1px solid #344154;border-radius:8px;padding:16px 17px;color:var(--text);font-size:15px;outline:none}
-.player-finder-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,173,85,.1)}
-.player-finder-search button{background:linear-gradient(135deg,var(--goldlight),var(--gold));color:#111;border:0;border-radius:8px;padding:0 22px;font-weight:900;cursor:pointer}
-.player-search-note{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 18px}
-.player-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.player-result{display:flex;align-items:center;gap:13px;text-align:left;background:linear-gradient(145deg,#141d29,#0f151f);border:1px solid #263244;border-radius:10px;padding:13px;color:var(--text);cursor:pointer;min-width:0}
-.player-result:hover{border-color:var(--gold);transform:translateY(-1px)}
-.player-result img{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#202b3a;flex-shrink:0}
-.player-result-name{font-weight:800;font-size:14px}
-.player-result-meta{font-size:11px;color:var(--muted);margin-top:5px}
-.player-profile{margin-top:24px}
-.player-profile-head{display:flex;align-items:center;gap:20px;padding:23px;background:linear-gradient(145deg,#182333,#101722);border:1px solid var(--border);border-radius:13px}
-.player-profile-head img{width:100px;height:100px;object-fit:cover;border-radius:50%;background:#202b3a}
-.player-profile-head h2{margin:0 0 8px;font-size:25px}
-.player-profile-head p{margin:4px 0;color:var(--muted);font-size:13px}
-.player-profile-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0}
-.player-profile-controls label{color:var(--muted);font-size:12px;font-weight:700}
-.player-profile-controls select{margin-left:8px;background:#0d1420;color:var(--text);border:1px solid #344154;border-radius:7px;padding:10px 12px}
-.player-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-.player-stat-tile{background:var(--panel);border:1px solid #263244;border-radius:9px;padding:15px;min-width:0}
-.player-stat-tile strong{display:block;color:var(--goldlight);font-size:21px;overflow-wrap:anywhere}
-.player-stat-tile span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;margin-top:7px}
-.player-stats-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.player-stat-row{display:flex;justify-content:space-between;gap:12px;background:#0d1420;border:1px solid #263244;border-radius:7px;padding:11px 13px;font-size:12px}
-.player-stat-row span:first-child{color:var(--muted)}
-.player-stat-row strong{text-align:right;overflow-wrap:anywhere}
-.player-section-title{color:var(--goldlight);font-size:14px;margin:24px 0 12px}
-.player-empty{background:var(--panel);border:1px solid #263244;border-radius:9px;padding:20px;color:var(--muted);font-size:13px;line-height:1.6}
-@media(max-width:600px){.player-finder-search{grid-template-columns:1fr}.player-finder-search button{padding:14px}.player-results,.player-stats-list{grid-template-columns:1fr}.player-profile-head{align-items:flex-start;gap:13px;padding:16px}.player-profile-head img{width:72px;height:72px}.player-profile-head h2{font-size:19px}.player-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+
+/* ADVANCED GAME CENTER */
+.game-center-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.game-center-tile{background:linear-gradient(145deg,#182333,#101722);border:1px solid #29364a;border-radius:10px;padding:16px;min-width:0}
+.game-center-tile span{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.game-center-tile strong{display:block;color:var(--goldlight);font-size:19px;overflow-wrap:anywhere}
+.game-center-tile small{display:block;color:var(--muted);font-size:11px;margin-top:6px;line-height:1.4}
+.game-center-section-title{font-size:16px;font-weight:900;margin:25px 0 12px}
+.game-leaders-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.game-leader-card{background:var(--panel);border:1px solid #29364a;border-radius:9px;padding:14px;min-width:0}
+.game-leader-card .leader-category{color:var(--muted);font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.game-leader-card .leader-name{font-size:13px;font-weight:800;margin-top:9px}
+.game-leader-card .leader-value{font-size:23px;color:var(--goldlight);font-weight:900;margin-top:5px}
+.game-leader-card img{width:30px;height:30px;object-fit:cover;border-radius:50%;float:right}
+.play-list{display:grid;gap:8px}
+.play-item{display:grid;grid-template-columns:75px minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid #29364a;border-radius:8px;padding:12px}
+.play-time{color:var(--goldlight);font-size:11px;font-weight:900}
+.play-description{font-size:12px;line-height:1.5;color:#dce1e8}
+.game-center-note{color:var(--muted);font-size:12px;line-height:1.6;padding:15px;background:#0d1420;border:1px solid #263244;border-radius:8px}
+@media(max-width:700px){.game-center-grid,.game-leaders-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.game-center-grid,.game-leaders-grid{grid-template-columns:1fr}.play-item{grid-template-columns:58px minmax(0,1fr)}}
 
 </style>
 </head>
@@ -157,7 +146,6 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
       <button class="nav-btn" data-page="scores">Scores</button>
       <button class="nav-btn" data-page="predictions">Sports Predictions</button>
       <button class="nav-btn" data-page="news">Breaking News</button>
-      <button class="nav-btn" data-page="player-finder">Player Finder</button>
 
     </nav>
   </div>
@@ -207,7 +195,7 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
   <div id="gameDetailView" style="display:none">
     <button class="back-btn" id="backToScores">← BACK TO SCORES</button>
     <div class="eyebrow">Game center</div>
-    <h1 class="page-title">GAME DETAILS</h1>
+    <h1 class="page-title">ADVANCED GAME CENTER</h1>
     <div id="gameDetailContainer"><div class="message-card">Loading game information...</div></div>
   </div>
 </section>
@@ -244,27 +232,7 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
   <div class="message-card"><strong>NEWS FEED NOT CONNECTED YET</strong><br>This page is designed for one combined feed across NBA, NFL, NCAAF, NCAAB, and MLB. Live news will appear once a reliable source is connected. No made-up headlines or stories will be displayed.</div>
 </section>
 
-<section class="page" id="player-finder">
-  <div class="eyebrow">Know every player</div>
-  <h1 class="page-title">PLAYER FINDER</h1>
-  <p class="page-description">Search players across the NBA, NFL, NCAAF, NCAAB (M), and MLB. Open a profile for season stats and available career information.</p>
-  <div class="player-sport-filters" id="playerSportFilters" aria-label="Filter players by sport">
-    <button class="player-sport-btn active" type="button" data-sport="ALL" aria-pressed="true">ALL SPORTS</button>
-    <button class="player-sport-btn" type="button" data-sport="NBA" aria-pressed="false">NBA</button>
-    <button class="player-sport-btn" type="button" data-sport="NFL" aria-pressed="false">NFL</button>
-    <button class="player-sport-btn" type="button" data-sport="NCAAF" aria-pressed="false">NCAAF</button>
-    <button class="player-sport-btn" type="button" data-sport="NCAAB" aria-pressed="false">NCAAB (M)</button>
-    <button class="player-sport-btn" type="button" data-sport="MLB" aria-pressed="false">MLB</button>
-  </div>
-  <form class="player-finder-search" id="playerSearchForm">
-    <input id="playerSearchInput" type="search" placeholder="Search any player by name..." autocomplete="off" aria-label="Search players">
-    <button type="submit">SEARCH PLAYERS</button>
-  </form>
-  <p class="player-search-note">Search results and statistics are provided by ESPN. Available stats vary by league and player. No statistics are filled in when ESPN does not provide them.</p>
-  <div id="playerSearchStatus" class="player-empty">Enter a player's name to begin your search.</div>
-  <div id="playerSearchResults" class="player-results"></div>
-  <div id="playerProfile" class="player-profile"></div>
-</section>
+
 
 </main>
 
@@ -506,13 +474,53 @@ function renderPlayerStats(boxscore){
   return output||'<div class="message-card">Player statistics are not available for this game yet.</div>';
 }
 
-function renderSummaryTabs(boxscore){
+function renderGameOverview(data,boxscore,event){
+  const competition=event?.competitions?.[0]||event||{};
+  const info=data.gameInfo||{};
+  const venue=competition.venue?.fullName||info.venue?.fullName||"Not listed";
+  const attendance=info.attendance?Number(info.attendance).toLocaleString():"Not listed";
+  const broadcast=(competition.broadcasts||[]).map(b=>b.names?.join(", ")).filter(Boolean).join(" · ")||"Not listed";
+  const leaders=Array.isArray(data.leaders)?data.leaders:[];
+  let leaderCards="";
+  leaders.forEach(group=>{
+    const leader=group.leaders?.[0];
+    if(!leader)return;
+    const athlete=leader.athlete||{};
+    const headshot=athlete.headshot?`<img src="${escapeHTML(athlete.headshot)}" alt="" onerror="this.style.display='none'">`:"";
+    leaderCards+=`<div class="game-leader-card">${headshot}<div class="leader-category">${escapeHTML(group.displayName||group.name||"Game leader")}</div><div class="leader-name">${escapeHTML(athlete.displayName||athlete.fullName||"Player")}</div><div class="leader-value">${escapeHTML(leader.displayValue||leader.value||"—")}</div></div>`;
+  });
+  const tiles=`<div class="game-center-grid">
+    <div class="game-center-tile"><span>Venue</span><strong>${escapeHTML(venue)}</strong></div>
+    <div class="game-center-tile"><span>Attendance</span><strong>${escapeHTML(attendance)}</strong></div>
+    <div class="game-center-tile"><span>Broadcast</span><strong>${escapeHTML(broadcast)}</strong></div>
+  </div>`;
+  return `${tiles}${leaderCards?`<div class="game-center-section-title">Game Leaders</div><div class="game-leaders-grid">${leaderCards}</div>`:`<div class="game-center-note">Official game leaders will appear here when ESPN provides them for this matchup.</div>`}`;
+}
+
+function renderPlayByPlay(data){
+  const plays=Array.isArray(data.scoringPlays)&&data.scoringPlays.length?data.scoringPlays:(Array.isArray(data.plays)?data.plays:[]);
+  if(!plays.length)return '<div class="game-center-note">Play-by-play is not available for this game yet. ESPN may publish it once the game begins.</div>';
+  const rows=plays.slice().reverse().map(play=>{
+    const clock=play.clock?.displayValue||play.clock||"";
+    const period=play.period?.displayValue||play.period?.number||play.period||"";
+    const time=[period?`P${period}`:"",clock].filter(Boolean).join(" · ")||"PLAY";
+    const description=play.text||play.shortText||play.type?.text||play.type?.name||"Game event";
+    return `<div class="play-item"><div class="play-time">${escapeHTML(time)}</div><div class="play-description">${escapeHTML(description)}</div></div>`;
+  }).join("");
+  return `<div class="play-list">${rows}</div>`;
+}
+
+function renderSummaryTabs(boxscore,data,event){
   return `<div class="detail-tabs">
-    <button class="tab-btn active" data-detail-tab="team">TEAM STATS</button>
+    <button class="tab-btn active" data-detail-tab="overview">OVERVIEW</button>
+    <button class="tab-btn" data-detail-tab="team">TEAM STATS</button>
     <button class="tab-btn" data-detail-tab="player">PLAYER STATS</button>
+    <button class="tab-btn" data-detail-tab="plays">PLAY-BY-PLAY</button>
   </div>
-  <div id="teamStatsContent">${renderTeamStats(boxscore)}</div>
-  <div id="playerStatsContent" style="display:none">${renderPlayerStats(boxscore)}</div>`;
+  <div id="overviewStatsContent">${renderGameOverview(data,boxscore,event)}</div>
+  <div id="teamStatsContent" style="display:none">${renderTeamStats(boxscore)}</div>
+  <div id="playerStatsContent" style="display:none">${renderPlayerStats(boxscore)}</div>
+  <div id="playsStatsContent" style="display:none">${renderPlayByPlay(data)}</div>`;
 }
 
 async function openGameDetails(eventId,league){
@@ -543,7 +551,7 @@ async function openGameDetails(eventId,league){
       :headerEvent;
     const headerHTML=renderDetailHeader(eventForHeader);
     document.getElementById("gameDetailContainer").innerHTML=
-      headerHTML+renderSummaryTabs(boxscore);
+      headerHTML+renderSummaryTabs(boxscore,data,eventForHeader);
   }catch(err){
     if(currentDetailEvent!==eventId)return;
     document.getElementById("gameDetailContainer").innerHTML=
@@ -581,10 +589,12 @@ document.addEventListener("click",event=>{
   if(gameCard){openGameDetails(gameCard.dataset.eventId,gameCard.dataset.gameLeague);return;}
   const detailTab=event.target.closest("[data-detail-tab]");
   if(detailTab){
-    const teamTab=detailTab.dataset.detailTab==="team";
+    const selected=detailTab.dataset.detailTab;
     document.querySelectorAll("[data-detail-tab]").forEach(b=>b.classList.toggle("active",b===detailTab));
-    document.getElementById("teamStatsContent").style.display=teamTab?"block":"none";
-    document.getElementById("playerStatsContent").style.display=teamTab?"none":"block";
+    ["overview","team","player","plays"].forEach(key=>{
+      const panel=document.getElementById(key+"StatsContent");
+      if(panel)panel.style.display=key===selected?"block":"none";
+    });
     return;
   }
   const predLeague=event.target.closest("[data-pred-league]");
@@ -610,349 +620,6 @@ document.addEventListener("keydown",event=>{
 
 document.getElementById("backToScores").addEventListener("click",backToScoreList);
 
-
-// PLAYER FINDER — ESPN public data endpoints
-const playerLeagues = {
-  NBA:{sport:"basketball",league:"nba",label:"NBA"},
-  NFL:{sport:"football",league:"nfl",label:"NFL"},
-  NCAAF:{sport:"football",league:"college-football",label:"NCAAF"},
-  NCAAB:{sport:"basketball",league:"mens-college-basketball",label:"NCAAB (M)"},
-  MLB:{sport:"baseball",league:"mlb",label:"MLB"}
-};
-let playerSearchToken=0;
-let selectedPlayer=null;
-let selectedPlayerSport="ALL";
-// Cache current team rosters so search results are accepted only when the athlete
-// is actually listed on a current team roster in the selected league.
-const currentRosterCache=new Map();
-
-function playerText(value){
-  if(value===null||value===undefined||value==="")return "";
-  if(typeof value==="string"||typeof value==="number")return String(value);
-  if(typeof value==="object")return value.displayName||value.name||value.fullName||value.abbreviation||"";
-  return "";
-}
-function playerHeadshot(p){
-  return p.headshot?.href||p.headshot?.url||p.headshot||p.image?.href||p.image||"";
-}
-function getSearchObjects(data){
-  const found=[];
-  const seen=new Set();
-  function walk(value,depth=0){
-    if(!value||typeof value!=="object"||depth>9)return;
-    if(Array.isArray(value)){value.forEach(v=>walk(v,depth+1));return;}
-    const id=value.id||value.athleteId;
-    const name=value.displayName||value.fullName||value.name;
-    const type=String(value.type?.type||value.type||value._type||"").toLowerCase();
-    const hasAthleteClue=type.includes("player")||type.includes("athlete")||value.position||value.jersey||value.headshot||value.team;
-    if(id&&name&&hasAthleteClue){
-      const key=String(id)+"|"+String(name);
-      if(!seen.has(key)){seen.add(key);found.push(value);}
-    }
-    Object.values(value).forEach(v=>walk(v,depth+1));
-  }
-  walk(data);
-  return found;
-}
-function classifyPlayer(p,fallbackKey){
-  const text=JSON.stringify({
-    sport:p.sport,league:p.league,leagueName:p.leagueName,displayName:p.displayName,
-    team:p.team,links:p.links,uid:p.uid,href:p.href
-  }).toLowerCase();
-  const key=String(fallbackKey||"").toUpperCase();
-  const aliases={
-    NBA:["nba","national basketball association"],
-    NFL:["nfl","national football league"],
-    NCAAF:["college-football","college football","ncaaf","fbs"],
-    NCAAB:["mens-college-basketball","men's college basketball","ncaab","ncaa basketball"],
-    MLB:["mlb","major league baseball"]
-  };
-  for(const leagueKey of Object.keys(aliases)){
-    if(key===leagueKey||aliases[leagueKey].some(a=>text.includes(a)))return leagueKey;
-  }
-  return key||"";
-}
-function normalizePlayer(p,fallbackKey){
-  const league=classifyPlayer(p,fallbackKey);
-  if(!playerLeagues[league])return null;
-  const id=String(p.id||p.athleteId||"");
-  const name=p.displayName||p.fullName||p.name||"";
-  if(!id||!name)return null;
-  const teamObject=p.team&&typeof p.team==="object"?p.team:{};
-  const team=playerText(teamObject.displayName||teamObject.name||p.team)||"";
-  const teamId=String(teamObject.id||p.teamId||p.team?.$ref?.match(/teams\/(\d+)/)?.[1]||"");
-  const position=playerText(p.position)||"";
-  return {id,name,league,team,teamId,position,headshot:playerHeadshot(p),raw:p};
-}
-function normalizePlayerName(value){
-  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
-}
-function collectRosterAthletes(data){
-  const ids=new Set();
-  const names=new Set();
-  function addAthlete(value){
-    if(!value||typeof value!=="object")return;
-    if(value.id!==undefined)ids.add(String(value.id));
-    const name=value.displayName||value.fullName||[value.firstName,value.lastName].filter(Boolean).join(" ");
-    if(name)names.add(normalizePlayerName(name));
-  }
-  function walk(value,depth=0){
-    if(!value||typeof value!=="object"||depth>10)return;
-    if(Array.isArray(value)){value.forEach(v=>walk(v,depth+1));return;}
-    if(value.displayName||value.fullName||value.firstName||value.lastName)addAthlete(value);
-    if(value.athlete&&typeof value.athlete==="object")addAthlete(value.athlete);
-    Object.values(value).forEach(v=>walk(v,depth+1));
-  }
-  walk(data);
-  return {ids,names};
-}
-async function getCurrentTeamRoster(leagueKey,teamId){
-  const cacheKey=leagueKey+":"+teamId;
-  if(!currentRosterCache.has(cacheKey)){
-    const league=playerLeagues[leagueKey];
-    const url=`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.league}/teams/${encodeURIComponent(teamId)}/roster`;
-    const request=fetch(url).then(async response=>{
-      if(!response.ok)throw new Error("Roster unavailable");
-      return collectRosterAthletes(await response.json());
-    }).catch(()=>null);
-    currentRosterCache.set(cacheKey,request);
-  }
-  return currentRosterCache.get(cacheKey);
-}
-async function resolvePlayerTeamId(player){
-  if(player.teamId)return player.teamId;
-  const league=playerLeagues[player.league];
-  if(!league)return "";
-  try{
-    // ESPN search results often omit the team ID. The athlete record exposes
-    // the current team as a Core API $ref, which contains the team ID.
-    const url=`https://sports.core.api.espn.com/v2/sports/${league.sport}/leagues/${league.league}/athletes/${encodeURIComponent(player.id)}`;
-    const response=await fetch(url);
-    if(!response.ok)return "";
-    const athlete=await response.json();
-    const teamRef=athlete.team?.$ref||athlete.team?.href||"";
-    const match=String(teamRef).match(/teams\/(\d+)/);
-    if(match){
-      player.teamId=match[1];
-      player.team=player.team||athlete.team?.displayName||"";
-      return player.teamId;
-    }
-  }catch(error){}
-  return "";
-}
-async function keepOnlyCurrentRosterPlayers(players){
-  // ESPN's search endpoint is already restricted to the selected sport/league.
-  // Its athlete results include the player's current team, but its separate
-  // roster endpoint can return a different athlete ID format or an incomplete
-  // response. Do not reject a valid active player just because that secondary
-  // roster lookup cannot be reconciled.
-  await Promise.all(players.map(async player=>{
-    if(!player.team&&!player.teamId)await resolvePlayerTeamId(player);
-  }));
-  return players.filter(player=>Boolean(player.team||player.teamId));
-}
-async function searchPlayers(query){
-  const token=++playerSearchToken;
-  const status=document.getElementById("playerSearchStatus");
-  const resultsBox=document.getElementById("playerSearchResults");
-  const profile=document.getElementById("playerProfile");
-  status.style.display="block";
-  status.textContent="Searching current team rosters...";
-  resultsBox.innerHTML="";
-  profile.innerHTML="";
-  const leaguesToSearch=selectedPlayerSport==="ALL"
-    ?Object.entries(playerLeagues)
-    :Object.entries(playerLeagues).filter(([key])=>key===selectedPlayerSport);
-  const requests=leaguesToSearch.map(async([key,league])=>{
-    const url=new URL("https://site.web.api.espn.com/apis/search/v2");
-    url.searchParams.set("query",query);
-    url.searchParams.set("type","player");
-    url.searchParams.set("limit","12");
-    url.searchParams.set("sport",league.sport);
-    url.searchParams.set("league",league.league);
-    try{
-      const response=await fetch(url.toString());
-      if(!response.ok)throw new Error("Search unavailable");
-      const data=await response.json();
-      return getSearchObjects(data).map(p=>normalizePlayer(p,key)).filter(Boolean);
-    }catch(error){return [];}
-  });
-  const batches=await Promise.all(requests);
-  if(token!==playerSearchToken)return;
-  const unique=new Map();
-  batches.flat().forEach(p=>{const k=p.league+"-"+p.id;if(!unique.has(k))unique.set(k,p);});
-  const searchMatches=[...unique.values()];
-  if(!searchMatches.length){
-    status.textContent="No matching players were found. Check the spelling or try a different name. ESPN search may also be temporarily unavailable.";
-    return;
-  }
-  status.textContent="Checking current team rosters...";
-  const players=await keepOnlyCurrentRosterPlayers(searchMatches);
-  if(token!==playerSearchToken)return;
-  if(!players.length){
-    status.textContent="No matching players were found on a current team roster in this league. Retired players, free agents, and old records are excluded.";
-    return;
-  }
-  status.textContent=`Found ${players.length} matching player${players.length===1?"":"s"}. Select a player to open their profile.`;
-  resultsBox.innerHTML=players.map((p,i)=>`
-    <button class="player-result" type="button" data-player-index="${i}">
-      ${p.headshot?`<img src="${escapeHTML(p.headshot)}" alt="" onerror="this.style.display='none'">`:'<span class="team-logo">👤</span>'}
-      <span><span class="player-result-name">${escapeHTML(p.name)}</span>
-      <span class="player-result-meta">${escapeHTML(playerLeagues[p.league].label)}${p.team?" · "+escapeHTML(p.team):""}${p.position?" · "+escapeHTML(p.position):""}</span></span>
-    </button>`).join("");
-  resultsBox._players=players;
-}
-function findStatEntries(data){
-  const rows=[];
-  const seen=new Set();
-  function add(label,value){
-    if(value===undefined||value===null||value==="")return;
-    const key=String(label)+"|"+String(value);
-    if(seen.has(key))return;
-    seen.add(key);rows.push({label:String(label||"Statistic"),value:typeof value==="object"?(value.displayValue??value.value??playerText(value)):value});
-  }
-  function walk(value,path="",depth=0){
-    if(!value||typeof value!=="object"||depth>8)return;
-    if(Array.isArray(value)){value.forEach((v,i)=>walk(v,path,depth+1));return;}
-    if(Array.isArray(value.stats)){
-      value.stats.forEach((s,i)=>{
-        if(s&&typeof s==="object")add(s.displayName||s.name||s.abbreviation||`Stat ${i+1}`,s.displayValue??s.value??s.display);
-        else add(value.labels?.[i]||value.names?.[i]||`Stat ${i+1}`,s);
-      });
-    }
-    if(Array.isArray(value.labels)&&Array.isArray(value.values)){
-      value.values.forEach((v,i)=>add(value.labels[i]||`Stat ${i+1}`,v));
-    }
-    if(Array.isArray(value.names)&&Array.isArray(value.athletes)){
-      // Leaderboard-shaped content is intentionally not treated as a player's own stats.
-    }
-    for(const [key,v] of Object.entries(value)){
-      if(["links","athlete","team","events","season","categories","statistics","splits"].includes(key)&&typeof v==="object"){
-        walk(v,key,depth+1);
-      }else if(v&&typeof v==="object"){
-        walk(v,key,depth+1);
-      }
-    }
-  }
-  walk(data);
-  return rows;
-}
-function renderPlayerStatRows(rows){
-  if(!rows.length)return '<div class="player-empty">ESPN did not provide statistics for this season or category.</div>';
-  const preferred=["points","three","3p","rebounds","assists","passing","rushing","receiving","touchdowns","home runs","hits","batting average","era","strikeouts"];
-  rows.sort((a,b)=>{
-    const ai=preferred.findIndex(k=>a.label.toLowerCase().includes(k));
-    const bi=preferred.findIndex(k=>b.label.toLowerCase().includes(k));
-    return (ai<0?999:ai)-(bi<0?999:bi);
-  });
-  const tiles=rows.slice(0,8).map(r=>`<div class="player-stat-tile"><strong>${escapeHTML(r.value)}</strong><span>${escapeHTML(r.label)}</span></div>`).join("");
-  const remaining=rows.slice(8).map(r=>`<div class="player-stat-row"><span>${escapeHTML(r.label)}</span><strong>${escapeHTML(r.value)}</strong></div>`).join("");
-  return `${tiles?`<div class="player-stat-grid">${tiles}</div>`:""}${remaining?`<div class="player-stats-list">${remaining}</div>`:""}`;
-}
-function profileInfoHTML(p,bio){
-  const team=playerText(bio.team)||p.team;
-  const position=playerText(bio.position)||p.position;
-  const details=[playerLeagues[p.league].label,team,position,bio.jersey?`#${bio.jersey}`:"",bio.displayHeight||bio.height||"",bio.displayWeight||bio.weight||""].filter(Boolean).map(escapeHTML).join(" · ");
-  return `<div class="player-profile-head">${p.headshot?`<img src="${escapeHTML(p.headshot)}" alt="" onerror="this.style.display='none'">`:""}
-    <div><h2>${escapeHTML(bio.displayName||bio.fullName||p.name)}</h2><p>${details||"Player profile"}</p>
-    ${bio.college?.name?`<p>College: ${escapeHTML(bio.college.name)}</p>`:""}</div></div>`;
-}
-async function openPlayerProfile(player){
-  selectedPlayer=player;
-  const profile=document.getElementById("playerProfile");
-  profile.innerHTML='<div class="player-empty">Loading player profile and statistics...</div>';
-  const league=playerLeagues[player.league];
-  const base=`https://site.web.api.espn.com/apis/common/v3/sports/${league.sport}/${league.league}/athletes/${encodeURIComponent(player.id)}`;
-  const siteBase=`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.league}/athletes/${encodeURIComponent(player.id)}`;
-  const requests=await Promise.allSettled([
-    fetch(base+"/overview").then(r=>r.ok?r.json():null),
-    fetch(base+"/stats").then(r=>r.ok?r.json():null),
-    fetch(siteBase).then(r=>r.ok?r.json():null),
-    fetch(`https://sports.core.api.espn.com/v2/sports/${league.sport}/leagues/${league.league}/athletes/${encodeURIComponent(player.id)}/statistics`).then(r=>r.ok?r.json():null)
-  ]);
-  const overview=requests[0].status==="fulfilled"?requests[0].value:null;
-  const currentStats=requests[1].status==="fulfilled"?requests[1].value:null;
-  const bio=requests[2].status==="fulfilled"?requests[2].value||{}:{};
-  const careerStats=requests[3].status==="fulfilled"?requests[3].value:null;
-  const years=Array.from({length:12},(_,i)=>new Date().getFullYear()-i);
-  profile.innerHTML=profileInfoHTML(player,bio)+`
-    <div class="player-profile-controls">
-      <div class="player-section-title" style="margin:0">PLAYER STATISTICS</div>
-      <label>SEASON
-        <select id="playerSeasonSelect">
-          <option value="current">Current season</option>
-          ${years.map(y=>`<option value="${y}">${y}</option>`).join("")}
-          <option value="career">Career totals</option>
-        </select>
-      </label>
-    </div>
-    <div id="playerSeasonStats">${renderPlayerStatRows(findStatEntries(currentStats||overview))}</div>
-    <h3 class="player-section-title">CAREER TOTALS</h3>
-    <div id="playerCareerStats">${renderPlayerStatRows(findStatEntries(careerStats))}</div>
-    <p class="player-search-note">Statistics shown here are the fields returned by ESPN. Some leagues, especially college competitions, may have fewer historical seasons or career totals available.</p>`;
-  const selector=document.getElementById("playerSeasonSelect");
-  selector.addEventListener("change",()=>loadPlayerSeason(player,selector.value));
-}
-async function loadPlayerSeason(player,season){
-  const target=document.getElementById("playerSeasonStats");
-  if(!target)return;
-  if(season==="career"){
-    target.innerHTML='<div class="player-empty">Career totals are displayed below when ESPN provides them.</div>';
-    return;
-  }
-  if(season==="current"){
-    // Re-request the default stats endpoint so the current season is determined by ESPN.
-    season="";
-  }
-  target.innerHTML='<div class="player-empty">Loading selected season...</div>';
-  const league=playerLeagues[player.league];
-  const base=`https://site.web.api.espn.com/apis/common/v3/sports/${league.sport}/${league.league}/athletes/${encodeURIComponent(player.id)}/stats`;
-  const url=season?`${base}?season=${encodeURIComponent(season)}`:base;
-  try{
-    const response=await fetch(url);
-    if(!response.ok)throw new Error("Season stats unavailable");
-    const data=await response.json();
-    target.innerHTML=renderPlayerStatRows(findStatEntries(data));
-  }catch(error){
-    target.innerHTML='<div class="player-empty">ESPN does not currently provide statistics for that season.</div>';
-  }
-}
-document.getElementById("playerSportFilters").addEventListener("click",event=>{
-  const button=event.target.closest("[data-sport]");
-  if(!button)return;
-  selectedPlayerSport=button.dataset.sport;
-  document.querySelectorAll("#playerSportFilters .player-sport-btn").forEach(btn=>{
-    const active=btn===button;
-    btn.classList.toggle("active",active);
-    btn.setAttribute("aria-pressed",active?"true":"false");
-  });
-  const query=document.getElementById("playerSearchInput").value.trim();
-  if(query.length>=2)searchPlayers(query);
-  else{
-    const labels={ALL:"all five sports",NBA:"NBA",NFL:"NFL",NCAAF:"NCAAF",NCAAB:"NCAAB (M)",MLB:"MLB"};
-    document.getElementById("playerSearchStatus").style.display="block";
-    document.getElementById("playerSearchStatus").textContent=`Selected ${labels[selectedPlayerSport]}. Enter a player's name to search.`;
-    document.getElementById("playerSearchResults").innerHTML="";
-    document.getElementById("playerProfile").innerHTML="";
-  }
-});
-document.getElementById("playerSearchForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  const query=document.getElementById("playerSearchInput").value.trim();
-  if(query.length<2){
-    document.getElementById("playerSearchStatus").style.display="block";
-    document.getElementById("playerSearchStatus").textContent="Please enter at least two letters.";
-    return;
-  }
-  searchPlayers(query);
-});
-document.getElementById("playerSearchResults").addEventListener("click",event=>{
-  const button=event.target.closest("[data-player-index]");
-  if(!button)return;
-  const players=document.getElementById("playerSearchResults")._players||[];
-  const player=players[Number(button.dataset.playerIndex)];
-  if(player)openPlayerProfile(player);
-});
 
 </script>
 </body>
