@@ -123,10 +123,26 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
 .game-leader-card .leader-name{font-size:13px;font-weight:800;margin-top:9px}
 .game-leader-card .leader-value{font-size:23px;color:var(--goldlight);font-weight:900;margin-top:5px}
 .game-leader-card img{width:34px;height:34px;object-fit:cover;border-radius:50%;float:right}.game-leader-card{min-height:142px}.leader-team{font-size:10px;color:var(--muted);margin-top:5px}.leader-empty{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.45}.winprob-panel{margin-top:22px;background:linear-gradient(145deg,#141e2b,#0d1420);border:1px solid #29364a;border-radius:12px;padding:18px}.winprob-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.winprob-title{font-size:15px;font-weight:900}.winprob-live{font-size:10px;letter-spacing:1px;color:var(--green);font-weight:900}.winprob-legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 6px;font-size:11px;color:var(--muted)}.winprob-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.winprob-chart{width:100%;height:auto;display:block;overflow:visible}.winprob-values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.winprob-value{background:#0b111b;border:1px solid #273244;border-radius:8px;padding:11px}.winprob-value span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}.winprob-value strong{font-size:21px;color:var(--goldlight)}.winprob-foot{font-size:10px;color:var(--muted);margin-top:10px;line-height:1.5}
-.play-list{display:grid;gap:8px}
-.play-item{display:grid;grid-template-columns:75px minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid #29364a;border-radius:8px;padding:12px}
-.play-time{color:var(--goldlight);font-size:11px;font-weight:900}
-.play-description{font-size:12px;line-height:1.5;color:#dce1e8}
+.play-feed{background:linear-gradient(145deg,#101925,#0b111a);border:1px solid #29364a;border-radius:13px;padding:16px}
+.play-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.play-feed-title{font-size:16px;font-weight:900;letter-spacing:.3px}
+.play-feed-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.play-feed-count{font-size:10px;color:var(--goldlight);font-weight:900;letter-spacing:1px;background:rgba(214,173,85,.1);border:1px solid var(--border);border-radius:20px;padding:7px 10px}
+.play-filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 17px}
+.play-filter{border:1px solid #303d50;background:#111a27;color:#aeb8c7;border-radius:20px;padding:8px 12px;font-size:10px;font-weight:900;letter-spacing:.5px;cursor:pointer}
+.play-filter.active,.play-filter:hover{border-color:var(--gold);color:var(--goldlight);background:rgba(214,173,85,.11)}
+.play-list{display:grid;gap:9px}
+.play-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;background:linear-gradient(120deg,#151f2d,#101722);border:1px solid #29364a;border-left:3px solid #536174;border-radius:9px;padding:12px;transition:border-color .2s,transform .2s}
+.play-item:hover{border-color:var(--gold);transform:translateY(-1px)}
+.play-item.scoring{border-left-color:var(--green)}.play-item.big-play{border-left-color:var(--gold);background:linear-gradient(120deg,rgba(214,173,85,.12),#101722 65%)}.play-item.turnover{border-left-color:var(--red)}
+.play-time{color:var(--goldlight);font-size:11px;font-weight:900;line-height:1.45}
+.play-period{display:block;color:var(--muted);font-size:9px;font-weight:800;margin-top:4px;letter-spacing:.5px}
+.play-main{min-width:0}.play-topline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.play-kind{font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#c5cfdd;background:#202c3b;border-radius:4px;padding:4px 6px}
+.play-item.scoring .play-kind{color:#8ce2b9;background:rgba(54,201,139,.12)}.play-item.big-play .play-kind{color:var(--goldlight);background:rgba(214,173,85,.16)}.play-item.turnover .play-kind{color:#ff9b9b;background:rgba(240,100,100,.12)}
+.play-team{font-size:10px;color:var(--muted);font-weight:800}.play-description{font-size:12px;line-height:1.55;color:#e2e7ee;overflow-wrap:anywhere}
+.play-score{display:inline-flex;gap:7px;margin-top:9px;padding:6px 9px;background:#0a1019;border:1px solid #273244;border-radius:6px;color:var(--goldlight);font-size:11px;font-weight:900}
+.play-empty{color:var(--muted);font-size:12px;line-height:1.6;padding:18px;text-align:center;border:1px dashed #344256;border-radius:9px}
 .game-center-note{color:var(--muted);font-size:12px;line-height:1.6;padding:15px;background:#0d1420;border:1px solid #263244;border-radius:8px}
 @media(max-width:700px){.game-center-grid,.game-leaders-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.game-center-grid,.game-leaders-grid{grid-template-columns:1fr}.play-item{grid-template-columns:58px minmax(0,1fr)}}
@@ -559,17 +575,40 @@ function renderGameOverview(data,boxscore,event){
   }).join("");
   return `${tiles}<div class="game-center-section-title">Game Leaders</div><div class="game-leaders-grid">${cards}</div>${renderWinProbability(data,event)}`;
 }
+function classifyPlay(play){
+  const type=String(play.type?.text||play.type?.name||play.type?.abbreviation||"").toLowerCase();
+  const text=String(play.text||play.shortText||"").toLowerCase();
+  const all=type+" "+text;
+  const scoring=!!(play.scoringPlay||play.scoreValue||/\b(touchdown|field goal|extra point|safety|made (?:three|jumper|shot|free throw)|scores|home run|runs? scored|goal|penalty kick)\b/.test(all));
+  const turnover=/\b(interception|fumble|turnover|pick.?off|lost possession)\b/.test(all);
+  const big=/\b(touchdown|interception|home run|grand slam|safety|ejection|game.?winning|lead change|made three|three.pointer)\b/.test(all);
+  let label="GAME UPDATE",icon="●",kind="other";
+  if(big){label="BIG PLAY";icon="★";kind="big-play";}
+  else if(turnover){label="TURNOVER";icon="↻";kind="turnover";}
+  else if(scoring){label="SCORING PLAY";icon="✦";kind="scoring";}
+  else if(/foul|penalty|flag/.test(all)){label="FOUL / PENALTY";icon="⚑";}
+  else if(/substitution|enters the game/.test(all)){label="SUBSTITUTION";icon="↔";}
+  return {label,icon,kind,scoring};
+}
 function renderPlayByPlay(data){
-  const plays=Array.isArray(data.scoringPlays)&&data.scoringPlays.length?data.scoringPlays:(Array.isArray(data.plays)?data.plays:[]);
-  if(!plays.length)return '<div class="game-center-note">Play-by-play is not available for this game yet. ESPN may publish it once the game begins.</div>';
-  const rows=plays.slice().reverse().map(play=>{
-    const clock=play.clock?.displayValue||play.clock||"";
+  const plays=Array.isArray(data.plays)&&data.plays.length?data.plays:(Array.isArray(data.scoringPlays)?data.scoringPlays:[]);
+  if(!plays.length)return '<div class="play-feed"><div class="play-feed-head"><div><div class="play-feed-title">LIVE PLAY-BY-PLAY</div><div class="play-feed-sub">GAME ACTION · UPDATED WITH ESPN DATA</div></div></div><div class="play-empty">Play-by-play is not available for this game yet. ESPN may publish events once the game begins.</div></div>';
+  const sorted=plays.slice().reverse();
+  const rows=sorted.map((play,index)=>{
+    const clock=play.clock?.displayValue||play.clock||play.time?.displayValue||"";
     const period=play.period?.displayValue||play.period?.number||play.period||"";
-    const time=[period?`P${period}`:"",clock].filter(Boolean).join(" · ")||"PLAY";
+    const time=clock||"—";
+    const periodText=period?(typeof period==="string"?period:`Period ${period}`):"GAME";
     const description=play.text||play.shortText||play.type?.text||play.type?.name||"Game event";
-    return `<div class="play-item"><div class="play-time">${escapeHTML(time)}</div><div class="play-description">${escapeHTML(description)}</div></div>`;
+    const meta=classifyPlay(play);
+    const team=play.team?.abbreviation||play.team?.displayName||play.team?.name||"";
+    const homeScore=play.homeScore??play.homeTeamScore;
+    const awayScore=play.awayScore??play.awayTeamScore;
+    const score=(homeScore!==undefined&&awayScore!==undefined)?`<div class="play-score"><span>${escapeHTML(String(awayScore))}</span><span>–</span><span>${escapeHTML(String(homeScore))}</span></div>`:"";
+    const filterKind=meta.kind==="big-play"?"big":meta.scoring?"scoring":meta.kind==="turnover"?"other":"other";
+    return `<article class="play-item ${meta.kind}" data-play-kind="${filterKind}"><div class="play-time">${escapeHTML(String(time))}<span class="play-period">${escapeHTML(String(periodText))}</span></div><div class="play-main"><div class="play-topline"><span class="play-kind">${meta.icon} ${meta.label}</span>${team?`<span class="play-team">${escapeHTML(team)}</span>`:""}</div><div class="play-description">${escapeHTML(description)}</div>${score}</div></article>`;
   }).join("");
-  return `<div class="play-list">${rows}</div>`;
+  return `<div class="play-feed"><div class="play-feed-head"><div><div class="play-feed-title">LIVE PLAY-BY-PLAY</div><div class="play-feed-sub">EVERY MOMENT. EVERY POSSESSION. EVERY BIG PLAY.</div></div><div class="play-feed-count">${plays.length} EVENTS</div></div><div class="play-filter-row"><button class="play-filter active" data-play-filter="all">ALL PLAYS</button><button class="play-filter" data-play-filter="scoring">SCORING</button><button class="play-filter" data-play-filter="big">BIG PLAYS</button><button class="play-filter" data-play-filter="other">OTHER</button></div><div class="play-list">${rows}</div></div>`;
 }
 
 function renderSummaryTabs(boxscore,data,event){
@@ -662,6 +701,15 @@ document.addEventListener("click",event=>{
       const panel=document.getElementById(key+"StatsContent");
       if(panel)panel.style.display=key===selected?"block":"none";
     });
+    return;
+  }
+  const playFilter=event.target.closest("[data-play-filter]");
+  if(playFilter){
+    const feed=playFilter.closest(".play-feed");
+    if(feed){
+      feed.querySelectorAll("[data-play-filter]").forEach(button=>button.classList.toggle("active",button===playFilter));
+      feed.querySelectorAll("[data-play-kind]").forEach(item=>{item.style.display=playFilter.dataset.playFilter==="all"||item.dataset.playKind===playFilter.dataset.playFilter?"grid":"none";});
+    }
     return;
   }
   const predLeague=event.target.closest("[data-pred-league]");
