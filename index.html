@@ -182,10 +182,7 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
       <button class="gold-btn" data-go="scores">EXPLORE SCORES →</button>
     </div>
   </div>
-  <section class="superstar-wrap" id="superstarTracker">
-    <div class="superstar-heading"><div><h2>⭐ SUPERSTAR TRACKER</h2><p>Live head-to-head performances across the NBA and men's college basketball.</p></div><div class="superstar-live">● LIVE GAME DATA</div></div>
-    <div id="superstarTrackerContent"><div class="superstar-empty">Loading live basketball matchups and player performances...</div></div>
-  </section>
+
   <div class="section-heading"><div><h2>Five Sports. One Destination.</h2><p>Follow the leagues that matter.</p></div></div>
   <div class="sport-grid">
     <button class="sport-card" data-sport="NBA"><div class="sport-icon">🏀</div><h3>NBA</h3><p>Professional Basketball</p></button>
@@ -641,7 +638,58 @@ function renderWinProbability(data,event){
   return `<div class="winprob-panel"><div class="winprob-head"><div class="winprob-title">WIN PROBABILITY TRACKER</div><div class="winprob-live">● ESPN GAME DATA</div></div><div class="winprob-legend"><span><i class="winprob-dot" style="background:#d6ad55"></i>${escapeHTML(homeName)} win chance</span><span><i class="winprob-dot" style="background:#6b91c9"></i>${escapeHTML(awayName)} win chance</span></div><svg class="winprob-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Home team win probability over the game">${grid}<path d="${path}" fill="none" stroke="#d6ad55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${coords.map((pt,i)=>i===coords.length-1?`<circle cx="${pt.x}" cy="${pt.y}" r="5" fill="#f1d58b" stroke="#080b12" stroke-width="2"/>`:"").join('')}<text x="${left}" y="${height-5}" fill="#929baa" font-size="10">START</text><text x="${width-right}" y="${height-5}" fill="#929baa" font-size="10" text-anchor="end">LATEST</text></svg><div class="winprob-values"><div class="winprob-value"><span>${escapeHTML(homeName)} WIN PROBABILITY</span><strong>${latest.toFixed(1)}%</strong></div><div class="winprob-value"><span>${escapeHTML(awayName)} WIN PROBABILITY</span><strong>${awayPct.toFixed(1)}%</strong></div></div><div class="winprob-foot">Based on ESPN's latest available game probability timeline. Values are not independently projected by EDGE SPORTS.</div></div>`;
 }
 
-function renderGameOverview(data,boxscore,event){
+const NBA_FRANCHISE_STARS={
+  ATL:["Trae Young"],BOS:["Jayson Tatum"],BKN:["Michael Porter Jr.","Nic Claxton"],CHA:["LaMelo Ball"],CHI:["Josh Giddey"],
+  CLE:["Donovan Mitchell"],DAL:["Cooper Flagg","Kyrie Irving"],DEN:["Nikola Jokic"],DET:["Cade Cunningham"],GSW:["Stephen Curry"],
+  HOU:["Kevin Durant","Alperen Sengun"],IND:["Tyrese Haliburton","Pascal Siakam"],LAC:["Kawhi Leonard"],LAL:["Luka Doncic","LeBron James"],
+  MEM:["Ja Morant"],MIA:["Bam Adebayo","Tyler Herro"],MIL:["Giannis Antetokounmpo"],MIN:["Anthony Edwards"],NOP:["Zion Williamson"],
+  NYK:["Jalen Brunson"],OKC:["Shai Gilgeous-Alexander"],ORL:["Paolo Banchero"],PHI:["Joel Embiid","Tyrese Maxey"],PHX:["Devin Booker"],
+  POR:["Damian Lillard","Deni Avdija"],SAC:["Domantas Sabonis"],SAS:["Victor Wembanyama"],TOR:["Scottie Barnes"],UTA:["Lauri Markkanen"],WAS:["Alex Sarr"]
+};
+function findBoxscorePlayer(boxscore,teamId,preferredNames,allowLeadingScorer){
+  const section=(boxscore?.players||[]).find(t=>String(t.team?.id||"")===String(teamId||""));
+  if(!section)return null;
+  const candidates=[];
+  (section.statistics||[]).forEach(group=>{
+    const names=group.names||group.labels||[];
+    const pointsIndex=names.findIndex(n=>["PTS","POINTS"].includes(String(n).toUpperCase()));
+    (group.athletes||[]).forEach(entry=>{
+      const athlete=entry.athlete||{};
+      const name=athlete.displayName||athlete.fullName||"";
+      const points=pointsIndex>=0?Number(String(entry.stats?.[pointsIndex]??"").replace(/[^0-9.-]/g,"")):0;
+      const candidate={name,headshot:athlete.headshot||"",points:Number.isFinite(points)?points:0,
+        rebounds:superstarStatValue(entry,names,["REB","REBOUNDS"]),assists:superstarStatValue(entry,names,["AST","ASSISTS"])};
+      if(name)candidates.push(candidate);
+    });
+  });
+  if(preferredNames?.length){
+    for(const preferred of preferredNames){
+      const match=candidates.find(c=>c.name.toLowerCase()===preferred.toLowerCase()||c.name.toLowerCase().includes(preferred.toLowerCase()));
+      if(match)return match;
+    }
+    return null;
+  }
+  return allowLeadingScorer?candidates.sort((a,b)=>b.points-a.points)[0]||null:null;
+}
+function renderGameSuperstarComparison(boxscore,event,league){
+  if(league!=="NBA"&&league!=="NCAAB")return "";
+  const competitors=event?.competitions?.[0]?.competitors||[];
+  const away=competitors.find(t=>t.homeAway==="away")||competitors[0];
+  const home=competitors.find(t=>t.homeAway==="home")||competitors[1];
+  if(!away||!home)return "";
+  const getStar=(competitor)=>{
+    const abbreviation=competitor.team?.abbreviation||"";
+    const preferred=league==="NBA"?(NBA_FRANCHISE_STARS[abbreviation]||[]):null;
+    return findBoxscorePlayer(boxscore,competitor.team?.id,preferred,league==="NCAAB");
+  };
+  const awayStar=getStar(away),homeStar=getStar(home);
+  const player=(star,competitor)=>star?`<div class="superstar-player">${star.headshot?`<img src="${escapeHTML(star.headshot)}" alt="" onerror="this.style.display='none'">`:''}<div class="superstar-player-name">${escapeHTML(star.name)}</div><div class="superstar-player-team">${escapeHTML(competitor.team?.displayName||competitor.team?.abbreviation||"Team")}</div><div class="superstar-player-line">${escapeHTML(String(star.points))} PTS · ${escapeHTML(String(star.rebounds))} REB · ${escapeHTML(String(star.assists))} AST</div></div>`:`<div class="superstar-player"><div class="superstar-player-name">${league==="NBA"?"Star stats unavailable":"Player stats pending"}</div><div class="superstar-player-team">${escapeHTML(competitor.team?.displayName||"Team")}</div><div class="superstar-player-line">ESPN has not supplied this player's box score.</div></div>`;
+  const leagueLabel=league==="NBA"?"NBA SUPERSTARS":"NCAAB (M) TOP PERFORMERS";
+  const foot=league==="NBA"?"TEAM'S RECOGNIZED FRANCHISE STAR · NOT JUST THE CURRENT LEADING SCORER":"TOP SCORER FROM EACH TEAM · LIVE BOX SCORE";
+  return `<section class="superstar-wrap" style="margin:25px 0 8px"><div class="superstar-heading"><div><h2>⭐ SUPERSTAR TRACKER</h2><p>${leagueLabel} · Head-to-head game performance</p></div><div class="superstar-live">● GAME CENTER</div></div><div class="superstar-grid"><article class="superstar-game"><div class="superstar-game-top"><span>${escapeHTML(away.team?.abbreviation||"AWAY")}</span><span>${escapeHTML(away.score??"—")} – ${escapeHTML(home.score??"—")}</span></div><div class="superstar-matchup">${player(awayStar,away)}<div class="superstar-vs">VS</div>${player(homeStar,home)}</div><div class="superstar-game-foot">${foot}</div></article></div></section>`;
+}
+
+function renderGameOverview(data,boxscore,event,league){
   const competition=event?.competitions?.[0]||event||{};
   const info=data.gameInfo||{};
   const venue=competition.venue?.fullName||info.venue?.fullName||"Not listed";
@@ -660,7 +708,7 @@ function renderGameOverview(data,boxscore,event){
     const headshot=leader.headshot?`<img src="${escapeHTML(leader.headshot)}" alt="" onerror="this.style.display='none'">`:"";
     return `<div class="game-leader-card">${headshot}<div class="leader-category">${category.label}</div><div class="leader-name">${escapeHTML(leader.name)}</div><div class="leader-team">${escapeHTML(leader.team||"Game leader")}</div><div class="leader-value">${escapeHTML(leader.value)}</div></div>`;
   }).join("");
-  return `${tiles}<div class="game-center-section-title">Game Leaders</div><div class="game-leaders-grid">${cards}</div>${renderWinProbability(data,event)}`;
+  return `${tiles}${renderGameSuperstarComparison(boxscore,event,league)}<div class="game-center-section-title">Game Leaders</div><div class="game-leaders-grid">${cards}</div>${renderWinProbability(data,event)}`;
 }
 function classifyPlay(play){
   const type=String(play.type?.text||play.type?.name||play.type?.abbreviation||"").toLowerCase();
@@ -698,14 +746,14 @@ function renderPlayByPlay(data){
   return `<div class="play-feed"><div class="play-feed-head"><div><div class="play-feed-title">LIVE PLAY-BY-PLAY</div><div class="play-feed-sub">EVERY MOMENT. EVERY POSSESSION. EVERY BIG PLAY.</div></div><div class="play-feed-count">${plays.length} EVENTS</div></div><div class="play-filter-row"><button class="play-filter active" data-play-filter="all">ALL PLAYS</button><button class="play-filter" data-play-filter="scoring">SCORING</button><button class="play-filter" data-play-filter="big">BIG PLAYS</button><button class="play-filter" data-play-filter="other">OTHER</button></div><div class="play-list">${rows}</div></div>`;
 }
 
-function renderSummaryTabs(boxscore,data,event){
+function renderSummaryTabs(boxscore,data,event,league){
   return `<div class="detail-tabs">
     <button class="tab-btn active" data-detail-tab="overview">OVERVIEW</button>
     <button class="tab-btn" data-detail-tab="team">TEAM STATS</button>
     <button class="tab-btn" data-detail-tab="player">PLAYER STATS</button>
     <button class="tab-btn" data-detail-tab="plays">PLAY-BY-PLAY</button>
   </div>
-  <div id="overviewStatsContent">${renderGameOverview(data,boxscore,event)}</div>
+  <div id="overviewStatsContent">${renderGameOverview(data,boxscore,event,league)}</div>
   <div id="teamStatsContent" style="display:none">${renderTeamStats(boxscore)}</div>
   <div id="playerStatsContent" style="display:none">${renderPlayerStats(boxscore)}</div>
   <div id="playsStatsContent" style="display:none">${renderPlayByPlay(data)}</div>`;
@@ -739,7 +787,7 @@ async function openGameDetails(eventId,league){
       :headerEvent;
     const headerHTML=renderDetailHeader(eventForHeader);
     document.getElementById("gameDetailContainer").innerHTML=
-      headerHTML+renderSummaryTabs(boxscore,data,eventForHeader);
+      headerHTML+renderSummaryTabs(boxscore,data,eventForHeader,league);
     refreshTimer=setInterval(()=>{
       if(currentPage==="scores"&&currentScoreView==="detail"&&currentDetailEvent===eventId){
         openGameDetails(eventId,league);
@@ -822,7 +870,6 @@ document.addEventListener("keydown",event=>{
 
 document.getElementById("backToScores").addEventListener("click",backToScoreList);
 
-loadSuperstarTracker();
 
 
 </script>
