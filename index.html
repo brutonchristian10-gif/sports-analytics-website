@@ -186,6 +186,24 @@ footer{border-top:1px solid var(--border);text-align:center;color:#737e8d;paddin
 .news-source-note{color:#758193;font-size:10px;line-height:1.6;margin-top:20px;border-top:1px solid #202b3a;padding-top:13px}
 @media(max-width:700px){.news-featured{grid-template-columns:1fr}.news-featured-image{min-height:190px}.news-featured-copy{padding:20px}.news-feed-grid{grid-template-columns:1fr}.news-card{grid-template-columns:92px minmax(0,1fr)}.news-card-image{width:92px;height:96px}.news-list-heading{align-items:start;flex-direction:column}}
 
+
+/* NBA REBOUNDS MODEL CONNECTION */
+.rebounds-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.rebounds-status{color:var(--muted);font-size:12px;line-height:1.5}
+.rebounds-refresh{background:linear-gradient(135deg,var(--goldlight),var(--gold));color:#111;border:0;border-radius:7px;padding:11px 16px;font-size:11px;font-weight:900;letter-spacing:.7px;cursor:pointer}
+.rebounds-refresh:disabled{opacity:.55;cursor:wait}
+.rebounds-table-wrap{overflow-x:auto;border:1px solid #29364a;border-radius:9px}
+.rebounds-table{width:100%;min-width:1050px;border-collapse:collapse;font-size:12px}
+.rebounds-table th{background:#192333;color:var(--goldlight);text-align:left;font-size:10px;letter-spacing:.7px;text-transform:uppercase;padding:13px 11px;white-space:nowrap}
+.rebounds-table td{padding:13px 11px;border-top:1px solid rgba(255,255,255,.06);white-space:nowrap;color:#dce1e9}
+.rebounds-table tbody tr:hover{background:rgba(214,173,85,.045)}
+.rebounds-table td:first-child{font-weight:800;color:#fff}
+.rebounds-pick{font-weight:900;letter-spacing:.5px}
+.rebounds-pick.over{color:var(--green)}.rebounds-pick.under{color:#f18a8a}
+.rebounds-grade{display:inline-block;min-width:34px;text-align:center;border:1px solid var(--border);border-radius:5px;padding:4px 6px;color:var(--goldlight);font-weight:900}
+.rebounds-empty{padding:30px;text-align:center;color:var(--muted);line-height:1.7}
+.rebounds-footnote{margin-top:14px;color:var(--muted);font-size:11px;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -334,6 +352,9 @@ function showPage(name){
       loadScores(selectedLeague);
       refreshTimer=setInterval(()=>{if(currentPage==="scores"&&currentScoreView==="list")loadScores(selectedLeague,true);},30000);
     }
+  }
+  if(name==="predictions"){
+    updatePredictionContent();
   }
   if(name==="news"){
     if(!newsArticles.length)loadSportsNews();
@@ -845,7 +866,82 @@ function backToScoreList(){
   refreshTimer=setInterval(()=>{if(currentPage==="scores"&&currentScoreView==="list")loadScores(selectedLeague,true);},30000);
 }
 
+const NBA_REBOUNDS_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSDBwMfdYNYd8ZXqpPS2CR_fcXXEpZY35fKUvooBd3DOrrFHe1orxtBfO_j3SyTesIJVYseh64pWs3-/pub?gid=0&single=true&output=csv";
+let reboundsRows=[];
+let reboundsLastUpdated=null;
+let reboundsLoading=false;
+let reboundsError=null;
+let reboundsRequestId=0;
+
+function parseCSV(text){
+  const rows=[];let row=[];let field="";let quoted=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(quoted){
+      if(ch==='"'&&text[i+1]==='"'){field+='"';i++;}
+      else if(ch==='"')quoted=false;
+      else field+=ch;
+    }else if(ch==='"')quoted=true;
+    else if(ch===','){row.push(field);field="";}
+    else if(ch==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field="";}
+    else field+=ch;
+  }
+  if(field.length||row.length){row.push(field.replace(/\r$/,''));rows.push(row);}
+  return rows;
+}
+
+function renderReboundsTable(){
+  const host=document.getElementById("predictionContent");
+  if(!host||selectedPredictionLeague!=="NBA"||selectedCategory!=="Player Props")return;
+  const updated=reboundsLastUpdated?new Date(reboundsLastUpdated).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"Not refreshed yet";
+  const status=reboundsLoading?"Updating picks from your Google Sheet…":reboundsRows.length?`${reboundsRows.length} picks · Last updated ${updated}`:"No picks loaded yet";
+  let body="";
+  if(reboundsLoading&&!reboundsRows.length)body='<div class="rebounds-empty">Loading your NBA rebound picks…</div>';
+  else if(!reboundsRows.length)body=reboundsError?`<div class="message-card"><strong>Could not load the Google Sheet.</strong><br><br>${escapeHTML(reboundsError)}<br><br>Check that the PICKS tab is still published as CSV, then try Refresh.</div>`:'<div class="rebounds-empty">Your NBA rebound picks will appear here when the published Google Sheet is available. Use Refresh to try again.</div>';
+  else{
+    const headers=["Player","Sportsbook Line","Opponent","Projected Rebounds","Pick","Over Probability","Under Probability","Confidence","Grade","Edge"];
+    body=`<div class="rebounds-table-wrap"><table class="rebounds-table"><thead><tr>${headers.map(h=>`<th>${escapeHTML(h)}</th>`).join("")}</tr></thead><tbody>${reboundsRows.map(r=>`<tr>
+      <td>${escapeHTML(r[0])}</td><td>${escapeHTML(r[1])}</td><td>${escapeHTML(r[2])}</td><td>${escapeHTML(r[3])}</td>
+      <td><span class="rebounds-pick ${String(r[4]).toUpperCase()==="OVER"?"over":String(r[4]).toUpperCase()==="UNDER"?"under":""}">${escapeHTML(r[4])}</span></td>
+      <td>${escapeHTML(r[5])}%</td><td>${escapeHTML(r[6])}%</td><td>${escapeHTML(r[7])}%</td>
+      <td><span class="rebounds-grade">${escapeHTML(r[8])}</span></td><td>${escapeHTML(r[9])}</td>
+    </tr>`).join("")}</tbody></table></div>`;
+  }
+  host.innerHTML=`<div class="eyebrow">NBA · PLAYER REBOUNDS</div><h2>NBA Rebound Props</h2>
+    <div class="rebounds-toolbar"><div class="rebounds-status" id="reboundsStatus">${escapeHTML(status)}</div><button class="rebounds-refresh" type="button" data-refresh-rebounds ${reboundsLoading?"disabled":""}>↻ REFRESH PICKS</button></div>
+    ${body}<div class="rebounds-footnote">Live connection to your published Google Sheets PICKS tab. The table displays the model's values as provided; EDGE SPORTS does not alter or generate picks. Changes in the sheet appear after refreshing.</div>`;
+}
+
+async function loadNBARebounds(force=false){
+  if(selectedPredictionLeague!=="NBA"||selectedCategory!=="Player Props")return;
+  if(reboundsLoading&&!force)return;
+  const requestId=++reboundsRequestId;
+  reboundsLoading=true;renderReboundsTable();
+  try{
+    const response=await fetch(NBA_REBOUNDS_CSV_URL+"&_="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error(`Google Sheets returned HTTP ${response.status}`);
+    const csv=await response.text();
+    const parsed=parseCSV(csv);
+    if(!parsed.length)throw new Error("The published PICKS tab is empty.");
+    const expected=["Player","Sportsbook Line","Opponent","Projected Rebounds","Pick","Over Probability","Under Probability","Confidence","Grade","Edge"];
+    const header=parsed[0].map(v=>String(v).trim().toLowerCase());
+    if(expected.some((h,i)=>header[i]!==h.toLowerCase()))throw new Error("The PICKS tab headers do not match the expected NBA rebounds columns.");
+    const rows=parsed.slice(1).filter(r=>r.length>=10&&r[0].trim()).map(r=>expected.map((_,i)=>(r[i]??"").trim()));
+    if(requestId!==reboundsRequestId)return;
+    reboundsRows=rows;reboundsLastUpdated=Date.now();reboundsError=null;
+  }catch(err){
+    if(requestId===reboundsRequestId)reboundsError=err.message||"The published sheet could not be reached.";
+  }finally{
+    if(requestId===reboundsRequestId){reboundsLoading=false;if(selectedPredictionLeague==="NBA"&&selectedCategory==="Player Props"&&document.getElementById("predictionContent"))renderReboundsTable();}
+  }
+}
+
 function updatePredictionContent(){
+  if(selectedPredictionLeague==="NBA"&&selectedCategory==="Player Props"){
+    renderReboundsTable();
+    if(!reboundsRows.length&&!reboundsLoading)loadNBARebounds();
+    return;
+  }
   document.getElementById("predictionContent").innerHTML=`
     <div class="eyebrow">${escapeHTML(selectedPredictionLeague)} · ${escapeHTML(selectedCategory)}</div>
     <h2>Model Predictions</h2>
@@ -888,6 +984,8 @@ document.addEventListener("click",event=>{
     document.querySelectorAll("[data-pred-league]").forEach(b=>b.classList.toggle("active",b.dataset.predLeague===selectedPredictionLeague));
     updatePredictionContent();return;
   }
+  const reboundsRefresh=event.target.closest("[data-refresh-rebounds]");
+  if(reboundsRefresh){loadNBARebounds(true);return;}
   const category=event.target.closest("[data-category]");
   if(category){
     selectedCategory=category.dataset.category;
