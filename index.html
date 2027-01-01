@@ -684,17 +684,27 @@ function normalizePlayer(p,fallbackKey){
   const position=playerText(p.position)||"";
   return {id,name,league,team,teamId,position,headshot:playerHeadshot(p),raw:p};
 }
-function collectRosterAthleteIds(data){
+function normalizePlayerName(value){
+  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+function collectRosterAthletes(data){
   const ids=new Set();
+  const names=new Set();
+  function addAthlete(value){
+    if(!value||typeof value!=="object")return;
+    if(value.id!==undefined)ids.add(String(value.id));
+    const name=value.displayName||value.fullName||[value.firstName,value.lastName].filter(Boolean).join(" ");
+    if(name)names.add(normalizePlayerName(name));
+  }
   function walk(value,depth=0){
-    if(!value||typeof value!=="object"||depth>9)return;
+    if(!value||typeof value!=="object"||depth>10)return;
     if(Array.isArray(value)){value.forEach(v=>walk(v,depth+1));return;}
-    if(value.id!==undefined && (value.displayName||value.fullName||value.firstName||value.lastName||value.position))ids.add(String(value.id));
-    if(value.athlete&&value.athlete.id!==undefined)ids.add(String(value.athlete.id));
+    if(value.displayName||value.fullName||value.firstName||value.lastName)addAthlete(value);
+    if(value.athlete&&typeof value.athlete==="object")addAthlete(value.athlete);
     Object.values(value).forEach(v=>walk(v,depth+1));
   }
   walk(data);
-  return ids;
+  return {ids,names};
 }
 async function getCurrentTeamRoster(leagueKey,teamId){
   const cacheKey=leagueKey+":"+teamId;
@@ -703,7 +713,7 @@ async function getCurrentTeamRoster(leagueKey,teamId){
     const url=`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.league}/teams/${encodeURIComponent(teamId)}/roster`;
     const request=fetch(url).then(async response=>{
       if(!response.ok)throw new Error("Roster unavailable");
-      return collectRosterAthleteIds(await response.json());
+      return collectRosterAthletes(await response.json());
     }).catch(()=>null);
     currentRosterCache.set(cacheKey,request);
   }
@@ -742,7 +752,7 @@ async function keepOnlyCurrentRosterPlayers(players){
   const checks=await Promise.all([...byTeam.entries()].map(async([key,group])=>{
     const split=key.split(":");
     const ids=await getCurrentTeamRoster(split[0],split[1]);
-    return ids?group.filter(p=>ids.has(p.id)):[];
+    return ids?group.filter(p=>ids.ids.has(String(p.id))||ids.names.has(normalizePlayerName(p.name))):[];
   }));
   return checks.flat();
 }
