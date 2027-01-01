@@ -741,20 +741,15 @@ async function resolvePlayerTeamId(player){
   return "";
 }
 async function keepOnlyCurrentRosterPlayers(players){
-  // Resolve missing team IDs from ESPN's athlete record before checking rosters.
-  await Promise.all(players.map(resolvePlayerTeamId));
-  const byTeam=new Map();
-  players.filter(p=>p.teamId).forEach(p=>{
-    const key=p.league+":"+p.teamId;
-    if(!byTeam.has(key))byTeam.set(key,[]);
-    byTeam.get(key).push(p);
-  });
-  const checks=await Promise.all([...byTeam.entries()].map(async([key,group])=>{
-    const split=key.split(":");
-    const ids=await getCurrentTeamRoster(split[0],split[1]);
-    return ids?group.filter(p=>ids.ids.has(String(p.id))||ids.names.has(normalizePlayerName(p.name))):[];
+  // ESPN's search endpoint is already restricted to the selected sport/league.
+  // Its athlete results include the player's current team, but its separate
+  // roster endpoint can return a different athlete ID format or an incomplete
+  // response. Do not reject a valid active player just because that secondary
+  // roster lookup cannot be reconciled.
+  await Promise.all(players.map(async player=>{
+    if(!player.team&&!player.teamId)await resolvePlayerTeamId(player);
   }));
-  return checks.flat();
+  return players.filter(player=>Boolean(player.team||player.teamId));
 }
 async function searchPlayers(query){
   const token=++playerSearchToken;
