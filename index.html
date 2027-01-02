@@ -880,6 +880,14 @@ let pointsLastUpdated=null;
 let pointsLoading=false;
 let pointsError=null;
 let pointsRequestId=0;
+
+// NBA ASSISTS MODEL CONNECTION
+const NBA_ASSISTS_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSgtOTIgnqgvcip_wvf6duJQYXlwEy3pM6zpCB5mLExTidyjL7rPCXxDmvbvIEhRBnuNsS1D8G-7vMu/pub?gid=0&single=true&output=csv";
+let assistsRows=[];
+let assistsLastUpdated=null;
+let assistsLoading=false;
+let assistsError=null;
+let assistsRequestId=0;
 let selectedPropModel="rebounds";
 
 function parseCSV(text){
@@ -925,6 +933,7 @@ function renderReboundsTable(){
     <div class="category-tabs" style="margin:0 0 18px">
       <button class="tab-btn ${selectedPropModel==="rebounds"?"active":""}" type="button" data-prop-model="rebounds">REBOUNDS</button>
       <button class="tab-btn ${selectedPropModel==="points"?"active":""}" type="button" data-prop-model="points">POINTS</button>
+      <button class="tab-btn ${selectedPropModel==="assists"?"active":""}" type="button" data-prop-model="assists">ASSISTS</button>
     </div>
     <div class="rebounds-toolbar"><div class="rebounds-status" id="reboundsStatus">${escapeHTML(status)}</div><button class="rebounds-refresh" type="button" data-refresh-rebounds ${reboundsLoading?"disabled":""}>↻ REFRESH PICKS</button></div>
     ${body}<div class="rebounds-footnote">Showing only the five props with the largest absolute edge values, ranked from highest to lowest. The plus or minus sign is preserved to show the direction of the edge. Live connection to your published Google Sheets PICKS tab; refresh to pull the latest model values.</div>`;
@@ -986,6 +995,7 @@ function renderPointsTable(){
     <div class="category-tabs" style="margin:0 0 18px">
       <button class="tab-btn ${selectedPropModel==="rebounds"?"active":""}" type="button" data-prop-model="rebounds">REBOUNDS</button>
       <button class="tab-btn ${selectedPropModel==="points"?"active":""}" type="button" data-prop-model="points">POINTS</button>
+      <button class="tab-btn ${selectedPropModel==="assists"?"active":""}" type="button" data-prop-model="assists">ASSISTS</button>
     </div>
     <div class="rebounds-toolbar"><div class="rebounds-status">${escapeHTML(status)}</div><button class="rebounds-refresh" type="button" data-refresh-points ${pointsLoading?"disabled":""}>↻ REFRESH PICKS</button></div>
     ${body}<div class="rebounds-footnote">Showing only the five point props with the largest absolute edge values, ranked from highest to lowest. Positive and negative edge values are preserved. Live connection to your published Google Sheets PICKS tab; refresh to pull the latest model values.</div>`;
@@ -1025,11 +1035,86 @@ async function loadNBAPoints(force=false){
   }
 }
 
+function renderAssistsTable(){
+  const host=document.getElementById("predictionContent");
+  if(!host||selectedPredictionLeague!=="NBA"||selectedCategory!=="Player Props"||selectedPropModel!=="assists")return;
+
+  const updated=assistsLastUpdated?new Date(assistsLastUpdated).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"Not refreshed yet";
+  const topRows=assistsRows
+    .map((row,index)=>({row,index,edge:Number(String(row.edge).replace(/,/g,""))}))
+    .filter(item=>Number.isFinite(item.edge))
+    .sort((a,b)=>Math.abs(b.edge)-Math.abs(a.edge)||a.index-b.index)
+    .slice(0,5);
+
+  const status=assistsLoading?"Updating picks from your Google Sheet…":assistsRows.length?`Top ${topRows.length} assist props by edge · Last updated ${updated}`:"No picks loaded yet";
+  let body="";
+
+  if(assistsLoading&&!assistsRows.length){
+    body='<div class="rebounds-empty">Loading your NBA assist picks…</div>';
+  }else if(!assistsRows.length){
+    body=assistsError?`<div class="message-card"><strong>Could not load the Google Sheet.</strong><br><br>${escapeHTML(assistsError)}<br><br>Check that the NBA Assists PICKS tab is published as CSV, then try Refresh.</div>`:'<div class="rebounds-empty">Your NBA assist picks will appear here when the published Google Sheet is available. Use Refresh to try again.</div>';
+  }else{
+    const headers=["Rank","Player","Team","Opponent","Sportsbook Line","Projected Assists","Pick","Confidence","Grade","Edge"];
+    body=`<div class="rebounds-table-wrap"><table class="rebounds-table"><thead><tr>${headers.map(h=>`<th>${escapeHTML(h)}</th>`).join("")}</tr></thead><tbody>${topRows.map(({row:r},index)=>`<tr>
+      <td>${index+1}</td><td>${escapeHTML(r.player)}</td><td>${escapeHTML(r.team)}</td><td>${escapeHTML(r.opponent)}</td>
+      <td>${escapeHTML(r.line)}</td><td>${escapeHTML(r.projection)}</td>
+      <td><span class="rebounds-pick ${String(r.pick).toUpperCase()==="OVER"?"over":String(r.pick).toUpperCase()==="UNDER"?"under":""}">${escapeHTML(r.pick)}</span></td>
+      <td>${escapeHTML(r.confidence)}%</td><td><span class="rebounds-grade">${escapeHTML(r.grade)}</span></td><td>${escapeHTML(r.edge)}</td>
+    </tr>`).join("")}</tbody></table></div>`;
+  }
+
+  host.innerHTML=`<div class="eyebrow">NBA · PLAYER PROPS</div><h2>NBA Assists Props</h2>
+    <div class="category-tabs" style="margin:0 0 18px">
+      <button class="tab-btn ${selectedPropModel==="rebounds"?"active":""}" type="button" data-prop-model="rebounds">REBOUNDS</button>
+      <button class="tab-btn ${selectedPropModel==="points"?"active":""}" type="button" data-prop-model="points">POINTS</button>
+      <button class="tab-btn ${selectedPropModel==="assists"?"active":""}" type="button" data-prop-model="assists">ASSISTS</button>
+    </div>
+    <div class="rebounds-toolbar"><div class="rebounds-status">${escapeHTML(status)}</div><button class="rebounds-refresh" type="button" data-refresh-assists ${assistsLoading?"disabled":""}>↻ REFRESH PICKS</button></div>
+    ${body}<div class="rebounds-footnote">Showing only the five assist props with the largest absolute edge values, ranked from highest to lowest. Positive and negative edge values are preserved. Live connection to your published NBA Assists Google Sheets PICKS tab; refresh to pull the latest model values.</div>`;
+}
+
+async function loadNBAAssists(force=false){
+  if(selectedPredictionLeague!=="NBA"||selectedCategory!=="Player Props")return;
+  if(assistsLoading&&!force)return;
+  const requestId=++assistsRequestId;
+  assistsLoading=true;
+  renderAssistsTable();
+  try{
+    const response=await fetch(NBA_ASSISTS_CSV_URL+"&_="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error(`Google Sheets returned HTTP ${response.status}`);
+    const csv=await response.text();
+    const parsed=parseCSV(csv);
+    if(!parsed.length)throw new Error("The published PICKS tab is empty.");
+
+    const expected=["Date","Player","Team","Opponent","Sportsbook Line","Projected Assists","Pick","Edge","Confidence","Grade"];
+    const header=parsed[0].map(v=>String(v).trim().toLowerCase());
+    if(expected.some((h,i)=>header[i]!==h.toLowerCase()))throw new Error("The PICKS tab headers do not match the expected NBA assists columns.");
+
+    const rows=parsed.slice(1).filter(r=>r.length>=10&&String(r[1]||"").trim()).map(r=>({
+      date:(r[0]??"").trim(),player:(r[1]??"").trim(),team:(r[2]??"").trim(),opponent:(r[3]??"").trim(),
+      line:(r[4]??"").trim(),projection:(r[5]??"").trim(),pick:(r[6]??"").trim(),edge:(r[7]??"").trim(),
+      confidence:(r[8]??"").trim(),grade:(r[9]??"").trim()
+    }));
+    if(requestId!==assistsRequestId)return;
+    assistsRows=rows;assistsLastUpdated=Date.now();assistsError=null;
+  }catch(err){
+    if(requestId===assistsRequestId)assistsError=err.message||"The published sheet could not be reached.";
+  }finally{
+    if(requestId===assistsRequestId){
+      assistsLoading=false;
+      if(selectedPredictionLeague==="NBA"&&selectedCategory==="Player Props"&&selectedPropModel==="assists"&&document.getElementById("predictionContent"))renderAssistsTable();
+    }
+  }
+}
+
 function updatePredictionContent(){
   if(selectedPredictionLeague==="NBA"&&selectedCategory==="Player Props"){
     if(selectedPropModel==="points"){
       renderPointsTable();
       if(!pointsRows.length&&!pointsLoading)loadNBAPoints();
+    }else if(selectedPropModel==="assists"){
+      renderAssistsTable();
+      if(!assistsRows.length&&!assistsLoading)loadNBAAssists();
     }else{
       renderReboundsTable();
       if(!reboundsRows.length&&!reboundsLoading)loadNBARebounds();
@@ -1088,6 +1173,8 @@ document.addEventListener("click",event=>{
   if(reboundsRefresh){loadNBARebounds(true);return;}
   const pointsRefresh=event.target.closest("[data-refresh-points]");
   if(pointsRefresh){loadNBAPoints(true);return;}
+  const assistsRefresh=event.target.closest("[data-refresh-assists]");
+  if(assistsRefresh){loadNBAAssists(true);return;}
   const category=event.target.closest("[data-category]");
   if(category){
     selectedCategory=category.dataset.category;
